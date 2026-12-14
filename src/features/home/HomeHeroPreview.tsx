@@ -64,18 +64,15 @@ export default function HomeHeroPreview({
 
     return (
         <div className="preview-stage">
-            <div className="preview-stage__glow" aria-hidden="true" />
             <div
                 ref={containerRef}
                 className="preview-stage__canvas"
                 aria-label={t('preview.aria')}
             />
-            <div className="preview-stage__pedestal" aria-hidden="true" />
-            <div className="preview-stage__footer">
-                <span className="preview-stage__specs">
-                    {t('preview.specs', { pieces: pieceCount, angle: turnAngleDeg })}
-                </span>
-                <span className="preview-stage__hint">{t('preview.dragHint')}</span>
+            <div className="preview-stage__meta">
+                <span>{t('preview.specs', { pieces: pieceCount, angle: turnAngleDeg })}</span>
+                <span>·</span>
+                <span>{t('preview.dragHint')}</span>
             </div>
         </div>
     );
