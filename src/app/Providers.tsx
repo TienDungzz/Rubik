@@ -1,5 +1,6 @@
 import { type ReactNode, useCallback, useEffect, useMemo, useState } from 'react';
 import { I18nextProvider } from 'react-i18next';
+import type { RotationSpeedPreset } from '../config/constants';
 import {
     type ResolvedTheme,
     THEME_STORAGE_KEY,
@@ -7,7 +8,10 @@ import {
     resolveThemePreference,
 } from '../config/themes';
 import i18n from '../i18n';
+import { SettingsContext, type SettingsContextValue, type SettingsState } from './settingsContext';
 import { ThemeContext, type ThemeContextValue } from './themeContext';
+
+const SETTINGS_STORAGE_KEY = 'rubik-settings';
 
 function readStoredPreference(): ThemePreference {
     try {
@@ -19,6 +23,26 @@ function readStoredPreference(): ThemePreference {
         // Ignore storage access errors in restricted environments
     }
     return 'system';
+}
+
+function readStoredSettings(): SettingsState {
+    const defaults: SettingsState = { autoSnap: true, rotationSpeed: 'normal' };
+    try {
+        const raw = localStorage.getItem(SETTINGS_STORAGE_KEY);
+        if (!raw) return defaults;
+        const parsed = JSON.parse(raw) as Partial<SettingsState>;
+        return {
+            autoSnap: typeof parsed.autoSnap === 'boolean' ? parsed.autoSnap : true,
+            rotationSpeed:
+                parsed.rotationSpeed === 'slow' ||
+                parsed.rotationSpeed === 'normal' ||
+                parsed.rotationSpeed === 'fast'
+                    ? parsed.rotationSpeed
+                    : 'normal',
+        };
+    } catch {
+        return defaults;
+    }
 }
 
 function getSystemPrefersDark(): boolean {
@@ -43,6 +67,7 @@ export interface ProvidersProps {
 export function Providers({ children }: ProvidersProps) {
     const [preference, setPreferenceState] = useState<ThemePreference>(readStoredPreference);
     const [systemPrefersDark, setSystemPrefersDark] = useState<boolean>(getSystemPrefersDark);
+    const [settings, setSettings] = useState<SettingsState>(readStoredSettings);
 
     const resolvedTheme = useMemo(
         () => resolveThemePreference(preference, systemPrefersDark),
@@ -81,6 +106,17 @@ export function Providers({ children }: ProvidersProps) {
         return () => window.removeEventListener('storage', handleStorage);
     }, []);
 
+    useEffect(() => {
+        const updateHtmlLang = (lng: string) => {
+            document.documentElement.lang = lng.slice(0, 2);
+        };
+        updateHtmlLang(i18n.resolvedLanguage ?? i18n.language ?? 'en');
+        i18n.on('languageChanged', updateHtmlLang);
+        return () => {
+            i18n.off('languageChanged', updateHtmlLang);
+        };
+    }, []);
+
     const setPreference = useCallback((next: ThemePreference) => {
         setPreferenceState(next);
         try {
@@ -94,25 +130,51 @@ export function Providers({ children }: ProvidersProps) {
         }
     }, []);
 
-    useEffect(() => {
-        const updateHtmlLang = (lng: string) => {
-            document.documentElement.lang = lng.slice(0, 2);
-        };
-        updateHtmlLang(i18n.resolvedLanguage ?? i18n.language ?? 'en');
-        i18n.on('languageChanged', updateHtmlLang);
-        return () => {
-            i18n.off('languageChanged', updateHtmlLang);
-        };
+    const persistSettings = useCallback((next: SettingsState) => {
+        try {
+            localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify(next));
+        } catch {
+            // Ignore storage errors
+        }
     }, []);
 
-    const value = useMemo<ThemeContextValue>(
+    const setAutoSnap = useCallback(
+        (autoSnap: boolean) => {
+            setSettings((prev) => {
+                const next = { ...prev, autoSnap };
+                persistSettings(next);
+                return next;
+            });
+        },
+        [persistSettings]
+    );
+
+    const setRotationSpeed = useCallback(
+        (rotationSpeed: RotationSpeedPreset) => {
+            setSettings((prev) => {
+                const next = { ...prev, rotationSpeed };
+                persistSettings(next);
+                return next;
+            });
+        },
+        [persistSettings]
+    );
+
+    const themeValue = useMemo<ThemeContextValue>(
         () => ({ preference, resolvedTheme, setPreference }),
         [preference, resolvedTheme, setPreference]
     );
 
+    const settingsValue = useMemo<SettingsContextValue>(
+        () => ({ ...settings, setAutoSnap, setRotationSpeed }),
+        [settings, setAutoSnap, setRotationSpeed]
+    );
+
     return (
         <I18nextProvider i18n={i18n}>
-            <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
+            <ThemeContext.Provider value={themeValue}>
+                <SettingsContext.Provider value={settingsValue}>{children}</SettingsContext.Provider>
+            </ThemeContext.Provider>
         </I18nextProvider>
     );
 }

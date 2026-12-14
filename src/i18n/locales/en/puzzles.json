@@ -12,7 +12,20 @@
       },
       "4": {
         "label": "4x4",
-        "desc": "Coming soon"
+        "desc": "Challenging"
+      },
+      "5": {
+        "label": "5x5",
+        "desc": "Master"
+      }
+    }
+  },
+  "mirror": {
+    "name": "Mirror Cube",
+    "variants": {
+      "3": {
+        "label": "3x3 Mirror",
+        "desc": "Metallic shape mod"
       }
     }
   }
