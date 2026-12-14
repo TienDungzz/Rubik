@@ -1,10 +1,12 @@
 import { type ReactNode, useCallback, useEffect, useMemo, useState } from 'react';
+import { I18nextProvider } from 'react-i18next';
 import {
     type ResolvedTheme,
     THEME_STORAGE_KEY,
     type ThemePreference,
     resolveThemePreference,
 } from '../config/themes';
+import i18n from '../i18n';
 import { ThemeContext, type ThemeContextValue } from './themeContext';
 
 function readStoredPreference(): ThemePreference {
@@ -92,10 +94,25 @@ export function Providers({ children }: ProvidersProps) {
         }
     }, []);
 
+    useEffect(() => {
+        const updateHtmlLang = (lng: string) => {
+            document.documentElement.lang = lng.slice(0, 2);
+        };
+        updateHtmlLang(i18n.resolvedLanguage ?? i18n.language ?? 'en');
+        i18n.on('languageChanged', updateHtmlLang);
+        return () => {
+            i18n.off('languageChanged', updateHtmlLang);
+        };
+    }, []);
+
     const value = useMemo<ThemeContextValue>(
         () => ({ preference, resolvedTheme, setPreference }),
         [preference, resolvedTheme, setPreference]
     );
 
-    return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
+    return (
+        <I18nextProvider i18n={i18n}>
+            <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
+        </I18nextProvider>
+    );
 }

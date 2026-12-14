@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import TopBar from '../../components/layout/TopBar';
 import { KEYBOARD_MOVE_MAP } from '../../config/constants';
 import { usePuzzleEngine } from '../../hooks/usePuzzleEngine';
@@ -17,6 +18,7 @@ export default function PlayPage() {
     const navigate = useNavigate();
     const [searchParams] = useSearchParams();
     const { resolvedTheme } = useTheme();
+    const { t } = useTranslation('common');
 
     const state = location.state as PlayLocationState | null;
     const puzzleId = searchParams.get('puzzle') || 'cube';
@@ -48,12 +50,12 @@ export default function PlayPage() {
             <TopBar
                 leftSlot={
                     <button type="button" className="back-btn" onClick={() => navigate('/')}>
-                        &larr; Back
+                        &larr; {t('nav.back')}
                     </button>
                 }
             />
 
-            {isLoading && <div id="loading">Loading...</div>}
+            {isLoading && <div id="loading">{t('status.loading')}</div>}
 
             {!isLoading && !isSolved && <MoveControls onMove={triggerViewMove} />}
 

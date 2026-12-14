@@ -39,8 +39,9 @@ body {
   pointer-events: auto;
 }
 
-/* Theme Toggle */
-.theme-toggle {
+/* Theme Toggle & Language Switcher */
+.theme-toggle,
+.lang-switcher {
   display: inline-flex;
   align-items: center;
   gap: 2px;
@@ -53,7 +54,8 @@ body {
   box-shadow: 0 4px 14px var(--shadow-color);
 }
 
-.theme-toggle__btn {
+.theme-toggle__btn,
+.lang-switcher__btn {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -68,17 +70,20 @@ body {
   transition: background-color var(--transition-fast), color var(--transition-fast);
 }
 
-.theme-toggle__btn:hover {
+.theme-toggle__btn:hover,
+.lang-switcher__btn:hover {
   color: var(--text-primary);
   background: var(--bg-surface-hover);
 }
 
-.theme-toggle__btn[aria-pressed='true'] {
+.theme-toggle__btn[aria-pressed='true'],
+.lang-switcher__btn[aria-pressed='true'] {
   background: var(--accent-surface);
   color: var(--accent-color);
 }
 
 .theme-toggle__btn:focus-visible,
+.lang-switcher__btn:focus-visible,
 .back-btn:focus-visible,
 .size-btn:focus-visible,
 .start-btn:focus-visible,
@@ -382,7 +387,8 @@ body {
     display: none;
   }
 
-  .theme-toggle__btn {
+  .theme-toggle__btn,
+  .lang-switcher__btn {
     padding: 6px 8px;
   }
 

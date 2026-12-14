@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import LanguageSwitcher from '../common/LanguageSwitcher';
 import ThemeToggle from '../common/ThemeToggle';
 
 export interface TopBarProps {
@@ -12,6 +13,7 @@ export default function TopBar({ leftSlot, rightSlot }: TopBarProps) {
             <div className="top-bar__slot">{leftSlot}</div>
             <div className="top-bar__slot">
                 {rightSlot}
+                <LanguageSwitcher />
                 <ThemeToggle />
             </div>
         </header>

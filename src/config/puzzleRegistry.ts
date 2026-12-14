@@ -4,8 +4,8 @@ import { CubePuzzle } from '../engine/puzzles/CubePuzzle';
 export interface PuzzleVariantConfig {
     id: string;
     size: number;
-    label: string;
-    desc: string;
+    labelKey: string;
+    descKey: string;
     enabled: boolean;
 }
 
@@ -16,7 +16,7 @@ export interface CreatedPuzzle {
 
 export interface PuzzleRegistryEntry {
     id: string;
-    name: string;
+    nameKey: string;
     variants: PuzzleVariantConfig[];
     defaultVariant: string;
     createPuzzle: (variantId: string) => CreatedPuzzle;
@@ -25,11 +25,11 @@ export interface PuzzleRegistryEntry {
 export const PUZZLE_REGISTRY: Record<string, PuzzleRegistryEntry> = {
     cube: {
         id: 'cube',
-        name: "Rubik's Cube",
+        nameKey: 'cube.name',
         variants: [
-            { id: '2', size: 2, label: '2x2', desc: 'Easy', enabled: true },
-            { id: '3', size: 3, label: '3x3', desc: 'Classic', enabled: true },
-            { id: '4', size: 4, label: '4x4', desc: 'Coming soon', enabled: false },
+            { id: '2', size: 2, labelKey: 'cube.variants.2.label', descKey: 'cube.variants.2.desc', enabled: true },
+            { id: '3', size: 3, labelKey: 'cube.variants.3.label', descKey: 'cube.variants.3.desc', enabled: true },
+            { id: '4', size: 4, labelKey: 'cube.variants.4.label', descKey: 'cube.variants.4.desc', enabled: false },
         ],
         defaultVariant: '3',
         createPuzzle: (variantId: string): CreatedPuzzle => {
