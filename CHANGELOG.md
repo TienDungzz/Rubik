@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-14
+
+### Changed
+- Redesigned `HomePage` into a two-section luxury landing experience matching the approved mockup:
+  - Full-bleed marketing hero featuring the brushed champagne-gold 3D Mirror Cube backdrop (`src/assets/hero-gold-mirror.jpg`) with subtle Ken Burns drift, sparkling multi-color Rubik-Snake `RUBIK 3D` wordmark (`RubikSnakeTitle`), and smooth-scroll `Play Now` CTA.
+  - Single unified 2-column selector card below (`HomeHeroPreview` on an illuminated gold pedestal on the left; puzzle type & variant picker + `Start Solving` CTA on the right).
+- Moved `ThemeToggle` and `LanguageSwitcher` inside `SettingsModal`, triggered from a single minimalist gear icon in `TopBar` across both `HomePage` and `PlayPage`.
+
+### Removed
+- Removed unused `PuzzleCard.tsx` and `PuzzleIllustration.tsx` superseded by the unified 2-column selector.
+
 ## [1.1.0] - 2026-12-14
 
 ### Added
