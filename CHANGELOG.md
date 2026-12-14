@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-14
+
+### Added
+- Synchronized Light / Dark / System theme support across both UI (`tokens.css`, `themes.css`, `color-scheme` + `light-dark()`) and the Three.js 3D scene (`SCENE_THEMES`, `SceneManager.applyTheme()`, `CubePuzzle.applyTheme()`).
+- Anti-FOUC `<meta name="color-scheme">` and inline storage bootstrap in `index.html`.
+- `Providers` (`ThemeProvider` with `prefers-color-scheme` and cross-tab `storage` sync) and `useTheme` hook.
+- Shared `TopBar` layout component and accessible tri-state `ThemeToggle` (`Auto`, `Light`, `Dark`).
+- Unit tests for theme resolution and in-place 3D material theme switching (`tests/theme/themeConfig.test.ts`).
+
 ## [0.2.0] - 2026-12-14
 
 ### Added
