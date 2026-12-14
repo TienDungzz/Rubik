@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-12-14
+
+### Changed
+- Upgraded `RubikSnakeTitle` from flat SVG polygons to the photorealistic 3D sculpted Rubik-Snake wordmark (`src/assets/rubik-3d-wordmark.png`) with animated diamond starburst glints.
+- Built a real 3D illuminated metallic pedestal with glowing golden ring, upward volumetric light beam, and warm point light inside `SceneManager` (`previewMode`) to match the mockup 1:1.
+- Seamless gradient-masked hero backdrop fading smoothly into the obsidian canvas and recessed split frosted-glass selector card with top-left gold sheen.
+
 ## [1.2.0] - 2026-12-14
 
 ### Changed

@@ -23,7 +23,7 @@
 - `src/engine/puzzles/SkewbPuzzle.ts`: Diagonal corner-turning cube (`120°` twists) built via `polyhedronSlicer.ts`.
 - `src/engine/puzzles/MegaminxPuzzle.ts`: 12-face regular dodecahedron (`72°` pentagonal twists, 62 pieces sharing 13 materials) built via `polyhedronSlicer.ts`.
 - `src/engine/utils/polyhedronSlicer.ts`: Half-space polygon clipping and grouped Three.js geometry generator for arbitrary convex polyhedra.
-- `src/features/home/HomeHeroPreview.tsx`: Interactive 3D pedestal showcase reusing `SceneManager` (`previewMode: true`).
-- `src/features/home/RubikSnakeTitle.tsx`: Sparkling multi-color 3D Rubik-Snake wordmark with sweeping shine and twinkling starbursts.
+- `src/features/home/HomeHeroPreview.tsx`: Interactive 3D pedestal showcase reusing `SceneManager` (`previewMode: true`, illuminated metallic pedestal + volumetric light beam).
+- `src/features/home/RubikSnakeTitle.tsx`: Photorealistic 3D sculpted Rubik-Snake wordmark (`src/assets/rubik-3d-wordmark.png`) with animated diamond starburst sparkles.
 - `src/components/layout/TopBar.tsx` & `src/components/settings/SettingsModal.tsx`: Minimalist header gear button opening unified Theme, Language, and gameplay settings.
 - `src/hooks/usePuzzleEngine.ts`: Bridges `SceneManager` lifecycle and callbacks (`onReady`, `onSolved`) to React components.
