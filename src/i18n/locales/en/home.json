@@ -1,5 +1,6 @@
 {
   "title": "Rubik 3D",
   "subtitle": "Select your challenge",
+  "puzzleTypeLabel": "Select puzzle type",
   "startButton": "Start Puzzle"
 }

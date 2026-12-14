@@ -12,7 +12,20 @@
       },
       "4": {
         "label": "4x4",
-        "desc": "Sắp ra mắt"
+        "desc": "Thử thách"
+      },
+      "5": {
+        "label": "5x5",
+        "desc": "Chuyên gia"
+      }
+    }
+  },
+  "mirror": {
+    "name": "Mirror Cube",
+    "variants": {
+      "3": {
+        "label": "3x3 Mirror",
+        "desc": "Biến hình kim loại"
       }
     }
   }

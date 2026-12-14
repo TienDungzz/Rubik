@@ -1,5 +1,25 @@
 {
-  "instruction": "Drag to rotate the cube. Use buttons or R, L, U, D keys (+ Shift for prime).",
+  "instruction": "Drag directly on a cube face to twist layers, drag background to orbit, or use buttons / R, L, U, D, F, B keys.",
+  "hud": {
+    "label": "Game HUD",
+    "time": "Time",
+    "moves": "Moves",
+    "undo": "Undo",
+    "scramble": "Scramble",
+    "reset": "Reset"
+  },
+  "settings": {
+    "title": "Settings",
+    "close": "Close settings",
+    "autoSnap": "Auto-snap camera",
+    "autoSnapDesc": "Smoothly align the cube to an isometric view when idle",
+    "rotationSpeed": "Layer turn speed",
+    "speeds": {
+      "slow": "Slow",
+      "normal": "Normal",
+      "fast": "Fast"
+    }
+  },
   "solved": {
     "title": "Congratulations!",
     "subtitle": "You have solved the cube!",

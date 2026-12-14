@@ -1,5 +1,25 @@
 {
-  "instruction": "Kéo để xoay góc nhìn. Dùng các nút bên dưới hoặc phím R, L, U, D (+ Shift để xoay ngược).",
+  "instruction": "Kéo trực tiếp lên mặt khối để xoay tầng, kéo nền để xoay camera, hoặc dùng nút / phím R, L, U, D, F, B.",
+  "hud": {
+    "label": "Thông số trò chơi",
+    "time": "Thời gian",
+    "moves": "Số bước",
+    "undo": "Hoàn tác",
+    "scramble": "Trộn lại",
+    "reset": "Đặt lại"
+  },
+  "settings": {
+    "title": "Cài đặt",
+    "close": "Đóng cài đặt",
+    "autoSnap": "Tự căn góc nhìn",
+    "autoSnapDesc": "Tự động căn khối Rubik về góc nhìn 3 mặt khi thả chuột",
+    "rotationSpeed": "Tốc độ xoay tầng",
+    "speeds": {
+      "slow": "Chậm",
+      "normal": "Vừa",
+      "fast": "Nhanh"
+    }
+  },
   "solved": {
     "title": "Chúc mừng!",
     "subtitle": "Bạn đã giải xong khối Rubik!",

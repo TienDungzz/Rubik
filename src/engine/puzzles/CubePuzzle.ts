@@ -1,8 +1,32 @@
 import * as THREE from 'three';
 import { SCENE_THEMES, type SceneThemeConfig } from '../../config/themes';
 import { BasePuzzle } from './BasePuzzle';
-import type { AxisName, PuzzleMove, ViewMoveType } from '../types';
+import type { AxisName, ControlButtonSpec, PuzzleMove, ViewMoveType } from '../types';
 import { CARDINAL_AXES, findClosestVector, snapPositionToGrid } from '../utils/math';
+
+const LOCAL_FACE_NORMALS: readonly THREE.Vector3[] = [
+    new THREE.Vector3(1, 0, 0),
+    new THREE.Vector3(-1, 0, 0),
+    new THREE.Vector3(0, 1, 0),
+    new THREE.Vector3(0, -1, 0),
+    new THREE.Vector3(0, 0, 1),
+    new THREE.Vector3(0, 0, -1),
+];
+
+const CUBE_MOVE_CONTROLS: readonly ControlButtonSpec[] = [
+    { label: 'U', move: 'u', prime: false },
+    { label: "U'", move: 'u', prime: true },
+    { label: 'D', move: 'd', prime: false },
+    { label: "D'", move: 'd', prime: true },
+    { label: 'L', move: 'l', prime: false },
+    { label: "L'", move: 'l', prime: true },
+    { label: 'R', move: 'r', prime: false },
+    { label: "R'", move: 'r', prime: true },
+    { label: 'F', move: 'f', prime: false },
+    { label: "F'", move: 'f', prime: true },
+    { label: 'B', move: 'b', prime: false },
+    { label: "B'", move: 'b', prime: true },
+];
 
 export interface CubePuzzleOptions {
     size?: number;
@@ -11,7 +35,7 @@ export interface CubePuzzleOptions {
 }
 
 /**
- * Standard NxN Rubik's Cube puzzle implementation.
+ * Standard NxN Rubik's Cube puzzle implementation (2x2 through 5x5+).
  */
 export class CubePuzzle extends BasePuzzle {
     public readonly size: number;
@@ -42,13 +66,16 @@ export class CubePuzzle extends BasePuzzle {
         return coords;
     }
 
+    getMoveControls(): readonly ControlButtonSpec[] {
+        return CUBE_MOVE_CONTROLS;
+    }
+
     getRecommendedCameraDistance(): number {
-        const initialCamZ = this.size === 2 ? 5 : this.size === 3 ? 6.5 : 8.5;
-        return initialCamZ * 1.3;
+        return this.size * 2.1 + 2.2;
     }
 
     getFloorOffsetY(): number {
-        return -this.size * 1.5;
+        return -this.size * 1.4;
     }
 
     buildPieces(): void {
@@ -147,6 +174,7 @@ export class CubePuzzle extends BasePuzzle {
     ): PuzzleMove | null {
         const camRight = new THREE.Vector3(1, 0, 0).applyQuaternion(cameraQuaternion);
         const camUp = new THREE.Vector3(0, 1, 0).applyQuaternion(cameraQuaternion);
+        const camBack = new THREE.Vector3(0, 0, 1).applyQuaternion(cameraQuaternion);
 
         let viewVector: THREE.Vector3 | null = null;
         switch (moveType) {
@@ -161,6 +189,12 @@ export class CubePuzzle extends BasePuzzle {
                 break;
             case 'd':
                 viewVector = camUp.clone().negate();
+                break;
+            case 'f':
+                viewVector = camBack;
+                break;
+            case 'b':
+                viewVector = camBack.clone().negate();
                 break;
             default:
                 return null;
@@ -177,6 +211,46 @@ export class CubePuzzle extends BasePuzzle {
         return { axis: bestMatch.axis, layerValue, angle };
     }
 
+    resolveDragMove(
+        hitPiece: THREE.Object3D,
+        faceNormalWorld: THREE.Vector3,
+        dragDirWorld: THREE.Vector3
+    ): PuzzleMove | null {
+        const faceMatch = findClosestVector(faceNormalWorld, CARDINAL_AXES, (e) => e.vec);
+        if (!faceMatch) return null;
+
+        const tangent = dragDirWorld
+            .clone()
+            .addScaledVector(faceMatch.vec, -dragDirWorld.dot(faceMatch.vec));
+        if (tangent.lengthSq() < 1e-6) return null;
+        tangent.normalize();
+
+        const perpAxes = CARDINAL_AXES.filter((e) => e.axis !== faceMatch.axis);
+        const dragMatch = findClosestVector(tangent, perpAxes, (e) => e.vec);
+        if (!dragMatch) return null;
+
+        const rotVec = new THREE.Vector3().crossVectors(faceMatch.vec, dragMatch.vec);
+        const rotMatch = findClosestVector(rotVec, CARDINAL_AXES, (e) => e.vec);
+        if (!rotMatch) return null;
+
+        const layers = this.getLayerCoordinates();
+        let layerValue = layers[0];
+        let minDist = Infinity;
+        for (const coord of layers) {
+            const dist = Math.abs(hitPiece.position[rotMatch.axis] - coord);
+            if (dist < minDist) {
+                minDist = dist;
+                layerValue = coord;
+            }
+        }
+
+        return {
+            axis: rotMatch.axis,
+            layerValue,
+            angle: rotMatch.dir * (Math.PI / 2),
+        };
+    }
+
     finalizePositions(): void {
         for (const piece of this.group.children) {
             snapPositionToGrid(piece.position, this.size);
@@ -184,16 +258,50 @@ export class CubePuzzle extends BasePuzzle {
         }
     }
 
+    /**
+     * Checks whether every exterior face has uniform sticker colors,
+     * which correctly handles symmetric inner center pieces on 4x4/5x5 cubes.
+     */
     checkSolved(): boolean {
         const pieces = this.group.children;
         if (pieces.length === 0) return false;
 
-        const baseQ = pieces[0].quaternion;
-        for (let i = 1; i < pieces.length; i++) {
-            if (Math.abs(baseQ.dot(pieces[i].quaternion)) < 0.99) {
-                return false;
+        const offset = (this.size - 1) / 2;
+        const rotatedNormal = new THREE.Vector3();
+
+        for (const faceAxis of CARDINAL_AXES) {
+            const targetCoord = faceAxis.dir * offset;
+            let expectedMaterial: THREE.Material | null = null;
+
+            for (const piece of pieces) {
+                if (Math.abs(piece.position[faceAxis.axis] - targetCoord) > 0.1) continue;
+
+                const mesh = piece as THREE.Mesh;
+                const materials = mesh.material as THREE.Material[];
+                let matchedMat: THREE.Material | null = null;
+
+                for (let faceIdx = 0; faceIdx < 6; faceIdx++) {
+                    rotatedNormal.copy(LOCAL_FACE_NORMALS[faceIdx]).applyQuaternion(piece.quaternion);
+                    if (rotatedNormal.dot(faceAxis.vec) > 0.9) {
+                        matchedMat = materials[faceIdx];
+                        break;
+                    }
+                }
+
+                if (!matchedMat || matchedMat === this.interiorMaterial) {
+                    return false;
+                }
+
+                if (expectedMaterial === null) {
+                    expectedMaterial = matchedMat;
+                } else if (matchedMat !== expectedMaterial) {
+                    return false;
+                }
             }
+
+            if (expectedMaterial === null) return false;
         }
+
         return true;
     }
 

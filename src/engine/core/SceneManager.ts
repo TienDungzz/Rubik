@@ -2,13 +2,17 @@ import * as THREE from 'three';
 import { type ResolvedTheme, SCENE_THEMES } from '../../config/themes';
 import { AnimationQueue } from './AnimationQueue';
 import { CameraController } from './CameraController';
+import { RaycastController } from './RaycastController';
 import type { BasePuzzle } from '../puzzles/BasePuzzle';
 import type { AxisName, LayerRotationContext, PuzzleMove, ViewMoveType } from '../types';
 
 export interface SceneManagerOptions {
     initialTheme?: ResolvedTheme;
+    autoSnap?: boolean;
+    speedRadPerSec?: number;
     onReady?: () => void;
     onSolved?: () => void;
+    onHistoryChange?: (moveCount: number) => void;
 }
 
 export interface LoadPuzzleOptions {
@@ -16,7 +20,7 @@ export interface LoadPuzzleOptions {
 }
 
 /**
- * Owns the Three.js Scene, Renderer, Lights, CameraController, AnimationQueue, and active puzzle.
+ * Owns the Three.js Scene, Renderer, Lights, CameraController, RaycastController, AnimationQueue, and active puzzle.
  */
 export class SceneManager {
     private readonly container: HTMLElement;
@@ -31,6 +35,7 @@ export class SceneManager {
     private readonly camera: THREE.PerspectiveCamera;
     private readonly renderer: THREE.WebGLRenderer;
     private readonly cameraController: CameraController;
+    private readonly raycastController: RaycastController;
     private readonly clock: THREE.Clock;
     private readonly animationQueue: AnimationQueue<PuzzleMove, LayerRotationContext | undefined>;
 
@@ -43,7 +48,14 @@ export class SceneManager {
 
     constructor(
         container: HTMLElement,
-        { initialTheme = 'dark', onReady, onSolved }: SceneManagerOptions = {}
+        {
+            initialTheme = 'dark',
+            autoSnap = true,
+            speedRadPerSec = 7.5,
+            onReady,
+            onSolved,
+            onHistoryChange,
+        }: SceneManagerOptions = {}
     ) {
         this.container = container;
         this.currentTheme = initialTheme;
@@ -67,14 +79,30 @@ export class SceneManager {
         this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
         this.container.appendChild(this.renderer.domElement);
 
-        this.cameraController = new CameraController(this.camera, this.renderer.domElement);
+        this.cameraController = new CameraController(this.camera, this.renderer.domElement, {
+            autoSnap,
+        });
+        this.raycastController = new RaycastController({
+            camera: this.camera,
+            domElement: this.renderer.domElement,
+            getTargets: () => (this.puzzle ? this.puzzle.group.children : []),
+            onDragStart: () => this.cameraController.setEnabled(false),
+            onDragEnd: () => this.cameraController.setEnabled(true),
+            onDragTwist: (hitPiece, faceNormalWorld, dragDirWorld) => {
+                if (!this.puzzle || this.isDisposed) return;
+                const move = this.puzzle.resolveDragMove(hitPiece, faceNormalWorld, dragDirWorld);
+                if (move) {
+                    this.animationQueue.enqueue(move);
+                }
+            },
+        });
         this.clock = new THREE.Clock();
 
         this.initEnvironment();
         this.applyTheme(initialTheme);
 
         this.animationQueue = new AnimationQueue<PuzzleMove, LayerRotationContext | undefined>({
-            speedRadPerSec: 7.5,
+            speedRadPerSec,
             onStartMove: (move) => this.puzzle?.beginLayerRotation(move),
             onStepMove: (move, angle, context) => {
                 if (context) this.puzzle?.stepLayerRotation(move, angle, context);
@@ -86,6 +114,7 @@ export class SceneManager {
                     this.onSolved?.();
                 }
             },
+            onHistoryChange,
         });
 
         this.handleResize = () => this.resize();
@@ -168,6 +197,14 @@ export class SceneManager {
         this.puzzle?.applyTheme(cfg);
     }
 
+    setAutoSnap(enabled: boolean): void {
+        this.cameraController.setAutoSnap(enabled);
+    }
+
+    setRotationSpeed(speedRadPerSec: number): void {
+        this.animationQueue.speedRadPerSec = speedRadPerSec;
+    }
+
     loadPuzzle(puzzle: BasePuzzle, { scrambleMovesCount }: LoadPuzzleOptions = {}): void {
         this.animationQueue.clear();
         if (this.puzzle) {
@@ -193,12 +230,24 @@ export class SceneManager {
         this.onReady?.();
     }
 
+    resetOnly(): void {
+        if (!this.puzzle || this.isDisposed) return;
+        this.animationQueue.clear();
+        this.puzzle.reset();
+        this.puzzle.applyTheme(SCENE_THEMES[this.currentTheme]);
+    }
+
     resetAndScramble(scrambleMovesCount?: number): void {
         if (!this.puzzle || this.isDisposed) return;
         this.animationQueue.clear();
         this.puzzle.reset();
         this.puzzle.applyTheme(SCENE_THEMES[this.currentTheme]);
         this.puzzle.scramble(scrambleMovesCount);
+    }
+
+    undo(): boolean {
+        if (!this.puzzle || this.isDisposed) return false;
+        return this.animationQueue.undo();
     }
 
     rotateLayer(axis: AxisName, layerValue: number, angle: number): void {
@@ -251,6 +300,7 @@ export class SceneManager {
         }
         window.removeEventListener('resize', this.handleResize);
         this.animationQueue.clear();
+        this.raycastController.dispose();
         this.cameraController.dispose();
 
         if (this.puzzle) {

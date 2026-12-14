@@ -2,12 +2,14 @@ import type * as THREE from 'three';
 
 export type AxisName = 'x' | 'y' | 'z';
 
-export type ViewMoveType = 'u' | 'd' | 'l' | 'r';
+export type ViewMoveType = 'u' | 'd' | 'l' | 'r' | 'f' | 'b';
 
 export interface PuzzleMove {
     axis: AxisName;
+    axisVec?: [number, number, number];
     layerValue: number;
     angle: number;
+    isMiddleSlice?: boolean;
 }
 
 export interface CardinalAxis {
@@ -19,4 +21,10 @@ export interface CardinalAxis {
 export interface LayerRotationContext {
     pivot: THREE.Group;
     activePieces: THREE.Object3D[];
+}
+
+export interface ControlButtonSpec {
+    label: string;
+    move: ViewMoveType;
+    prime: boolean;
 }

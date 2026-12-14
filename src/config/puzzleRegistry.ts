@@ -1,5 +1,6 @@
 import type { BasePuzzle } from '../engine/puzzles/BasePuzzle';
 import { CubePuzzle } from '../engine/puzzles/CubePuzzle';
+import { MirrorCubePuzzle } from '../engine/puzzles/MirrorCubePuzzle';
 
 export interface PuzzleVariantConfig {
     id: string;
@@ -29,17 +30,30 @@ export const PUZZLE_REGISTRY: Record<string, PuzzleRegistryEntry> = {
         variants: [
             { id: '2', size: 2, labelKey: 'cube.variants.2.label', descKey: 'cube.variants.2.desc', enabled: true },
             { id: '3', size: 3, labelKey: 'cube.variants.3.label', descKey: 'cube.variants.3.desc', enabled: true },
-            { id: '4', size: 4, labelKey: 'cube.variants.4.label', descKey: 'cube.variants.4.desc', enabled: false },
+            { id: '4', size: 4, labelKey: 'cube.variants.4.label', descKey: 'cube.variants.4.desc', enabled: true },
+            { id: '5', size: 5, labelKey: 'cube.variants.5.label', descKey: 'cube.variants.5.desc', enabled: true },
         ],
         defaultVariant: '3',
         createPuzzle: (variantId: string): CreatedPuzzle => {
             const parsed = Number.parseInt(variantId, 10);
-            const size = parsed === 2 || parsed === 3 ? parsed : 3;
+            const size = parsed >= 2 && parsed <= 5 ? parsed : 3;
             return {
                 puzzle: new CubePuzzle({ size }),
                 scrambleMovesCount: size * 10,
             };
         },
+    },
+    mirror: {
+        id: 'mirror',
+        nameKey: 'mirror.name',
+        variants: [
+            { id: '3', size: 3, labelKey: 'mirror.variants.3.label', descKey: 'mirror.variants.3.desc', enabled: true },
+        ],
+        defaultVariant: '3',
+        createPuzzle: (): CreatedPuzzle => ({
+            puzzle: new MirrorCubePuzzle(),
+            scrambleMovesCount: 25,
+        }),
     },
 };
 

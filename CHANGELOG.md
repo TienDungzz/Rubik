@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-14
+
+### Added
+- `RaycastController` for direct 3D face dragging (mouse & touch) to twist any outer or inner slice while preserving background orbit rotation.
+- Move history & deterministic `Undo` inside `AnimationQueue` and `SceneManager`.
+- Expanded `CubePuzzle` support to `4x4` and `5x5` cubes with `F`/`B` view-relative controls and keyboard shortcuts.
+- `MirrorCubePuzzle` (`3x3` asymmetric metallic shape-mod variant) registered in `puzzleRegistry` and selectable on `HomePage`.
+- In-game `GameHud` (`useTimer`, move counter, `Undo`, `Scramble`, `Reset`) and `SettingsModal` (camera auto-snap toggle & layer turn speed presets).
+- Unit tests for `AnimationQueue` undo, `4x4`/`5x5` face-uniformity solve checks, raycast drag resolution, and `MirrorCubePuzzle`.
+
+### Fixed
+- Updated `CubePuzzle.checkSolved()` to verify 6-face exterior sticker uniformity so symmetric center pieces on `4x4`/`5x5` cubes evaluate accurately.
+
 ## [0.4.0] - 2026-12-14
 
 ### Added

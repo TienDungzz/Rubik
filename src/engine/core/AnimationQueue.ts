@@ -2,11 +2,16 @@ export interface AnimatableMove {
     angle: number;
 }
 
+export interface EnqueueOptions {
+    recordHistory?: boolean;
+}
+
 export interface AnimationQueueOptions<TMove extends AnimatableMove, TContext> {
     speedRadPerSec?: number;
     onStartMove?: (move: TMove) => TContext;
     onStepMove?: (move: TMove, angle: number, context: TContext | undefined) => void;
     onCompleteMove?: (move: TMove, context: TContext | undefined) => void;
+    onHistoryChange?: (historyCount: number) => void;
 }
 
 interface ActiveAnimation<TMove extends AnimatableMove, TContext> {
@@ -17,14 +22,16 @@ interface ActiveAnimation<TMove extends AnimatableMove, TContext> {
 
 /**
  * Sequential delta-time animation queue for puzzle layer rotations.
- * Decoupled from DOM/RAF so moves can be queued deterministically and unit-tested.
+ * Supports move history & deterministic undo without WebGL dependencies.
  */
 export class AnimationQueue<TMove extends AnimatableMove, TContext = unknown> {
-    private speedRadPerSec: number;
+    public speedRadPerSec: number;
     private onStartMove?: (move: TMove) => TContext;
     private onStepMove?: (move: TMove, angle: number, context: TContext | undefined) => void;
     private onCompleteMove?: (move: TMove, context: TContext | undefined) => void;
+    private onHistoryChange?: (historyCount: number) => void;
     private queue: TMove[] = [];
+    private history: TMove[] = [];
     private active: ActiveAnimation<TMove, TContext> | null = null;
 
     constructor({
@@ -32,11 +39,13 @@ export class AnimationQueue<TMove extends AnimatableMove, TContext = unknown> {
         onStartMove,
         onStepMove,
         onCompleteMove,
+        onHistoryChange,
     }: AnimationQueueOptions<TMove, TContext> = {}) {
         this.speedRadPerSec = speedRadPerSec;
         this.onStartMove = onStartMove;
         this.onStepMove = onStepMove;
         this.onCompleteMove = onCompleteMove;
+        this.onHistoryChange = onHistoryChange;
     }
 
     get isBusy(): boolean {
@@ -47,16 +56,40 @@ export class AnimationQueue<TMove extends AnimatableMove, TContext = unknown> {
         return this.queue.length + (this.active ? 1 : 0);
     }
 
-    enqueue(move: TMove): void {
+    get historyCount(): number {
+        return this.history.length;
+    }
+
+    get canUndo(): boolean {
+        return this.history.length > 0;
+    }
+
+    enqueue(move: TMove, { recordHistory = true }: EnqueueOptions = {}): void {
+        if (recordHistory) {
+            this.history.push(move);
+            this.onHistoryChange?.(this.history.length);
+        }
         this.queue.push(move);
         if (!this.active) {
             this.startNext();
         }
     }
 
+    undo(): boolean {
+        const lastMove = this.history.pop();
+        if (!lastMove) return false;
+        this.onHistoryChange?.(this.history.length);
+        this.enqueue({ ...lastMove, angle: -lastMove.angle }, { recordHistory: false });
+        return true;
+    }
+
     clear(): void {
         this.queue.length = 0;
         this.active = null;
+        if (this.history.length > 0) {
+            this.history.length = 0;
+            this.onHistoryChange?.(0);
+        }
     }
 
     /**

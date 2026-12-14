@@ -16,6 +16,7 @@ export interface SceneThemeConfig {
     spotIntensity: number;
     floorShadowOpacity: number;
     innerPlasticColor: number;
+    mirrorSurfaceColor: number;
     cubeFaceColors: readonly [number, number, number, number, number, number];
 }
 
@@ -37,6 +38,7 @@ export const SCENE_THEMES: Record<ResolvedTheme, SceneThemeConfig> = {
         spotIntensity: 1.5,
         floorShadowOpacity: 0.22,
         innerPlasticColor: 0x111111,
+        mirrorSurfaceColor: 0xdbe4ee,
         // Right (+X), Left (-X), Top (+Y), Bottom (-Y), Front (+Z), Back (-Z)
         cubeFaceColors: [0xff4d4d, 0xffa500, 0xffffff, 0xffff00, 0x00ff00, 0x0000ff],
     },
@@ -55,6 +57,7 @@ export const SCENE_THEMES: Record<ResolvedTheme, SceneThemeConfig> = {
         spotIntensity: 1.15,
         floorShadowOpacity: 0.12,
         innerPlasticColor: 0x2d3748,
+        mirrorSurfaceColor: 0x94a3b8,
         cubeFaceColors: [0xef4444, 0xf97316, 0xf8fafc, 0xeab308, 0x22c55e, 0x2563eb],
     },
 };
