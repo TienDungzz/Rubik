@@ -1,4 +1,5 @@
 import { type RefObject, useCallback, useEffect, useRef, useState } from 'react';
+import type { ResolvedTheme } from '../config/themes';
 import { SceneManager } from '../engine/core/SceneManager';
 import type { ViewMoveType } from '../engine/types';
 import { resolvePuzzleSelection } from '../config/puzzleRegistry';
@@ -12,14 +13,19 @@ export interface UsePuzzleEngineResult {
 
 /**
  * Connects a Three.js SceneManager instance to a React container ref safely under StrictMode.
+ * Theme updates are applied in-place without resetting the active puzzle state.
  */
 export function usePuzzleEngine(
     containerRef: RefObject<HTMLDivElement | null>,
     puzzleId: string,
-    variantId: string
+    variantId: string,
+    resolvedTheme: ResolvedTheme = 'dark'
 ): UsePuzzleEngineResult {
     const managerRef = useRef<SceneManager | null>(null);
     const scrambleCountRef = useRef<number>(30);
+    const themeRef = useRef<ResolvedTheme>(resolvedTheme);
+    themeRef.current = resolvedTheme;
+
     const [isLoading, setIsLoading] = useState(true);
     const [isSolved, setIsSolved] = useState(false);
 
@@ -35,6 +41,7 @@ export function usePuzzleEngine(
         scrambleCountRef.current = scrambleMovesCount;
 
         const manager = new SceneManager(container, {
+            initialTheme: themeRef.current,
             onReady: () => setIsLoading(false),
             onSolved: () => setIsSolved(true),
         });
@@ -47,6 +54,10 @@ export function usePuzzleEngine(
             managerRef.current = null;
         };
     }, [containerRef, puzzleId, variantId]);
+
+    useEffect(() => {
+        managerRef.current?.applyTheme(resolvedTheme);
+    }, [resolvedTheme]);
 
     const triggerViewMove = useCallback((moveType: ViewMoveType, isPrime = false) => {
         managerRef.current?.triggerViewMove(moveType, isPrime);

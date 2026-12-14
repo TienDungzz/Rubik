@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import type { SceneThemeConfig } from '../../config/themes';
 import type { AxisName, LayerRotationContext, PuzzleMove, ViewMoveType } from '../types';
 
 /**
@@ -121,6 +122,11 @@ export abstract class BasePuzzle {
         this.group.clear();
         this.buildPieces();
     }
+
+    /**
+     * Updates puzzle material palette dynamically when the active 3D theme changes.
+     */
+    applyTheme(_theme: SceneThemeConfig): void {}
 
     /**
      * Disposes geometries and materials owned by the puzzle.
