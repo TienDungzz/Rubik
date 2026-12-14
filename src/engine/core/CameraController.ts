@@ -6,6 +6,7 @@ const CORNER_AXES = generateCornerAxes(1.0, 0.35);
 
 export interface CameraControllerOptions {
     autoSnap?: boolean;
+    noZoom?: boolean;
 }
 
 /**
@@ -23,7 +24,7 @@ export class CameraController {
     constructor(
         camera: THREE.PerspectiveCamera,
         domElement: HTMLElement,
-        { autoSnap = true }: CameraControllerOptions = {}
+        { autoSnap = true, noZoom = false }: CameraControllerOptions = {}
     ) {
         this.camera = camera;
         this.domElement = domElement;
@@ -32,7 +33,7 @@ export class CameraController {
         this.controls = new TrackballControls(camera, domElement);
         this.controls.rotateSpeed = 3.5;
         this.controls.noPan = true;
-        this.controls.noZoom = false;
+        this.controls.noZoom = noZoom;
         this.controls.dynamicDampingFactor = 0.1;
         this.controls.minDistance = 3;
         this.controls.maxDistance = 24;
@@ -59,6 +60,10 @@ export class CameraController {
 
     setAutoSnap(enabled: boolean): void {
         this.autoSnap = enabled;
+    }
+
+    get isUserDragging(): boolean {
+        return this.isDragging;
     }
 
     update(): void {

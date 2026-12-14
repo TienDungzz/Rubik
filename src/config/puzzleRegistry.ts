@@ -12,6 +12,8 @@ export interface PuzzleVariantConfig {
     size: number;
     labelKey: string;
     descKey: string;
+    pieceCount: number;
+    turnAngleDeg: number;
     enabled: boolean;
 }
 
@@ -39,10 +41,10 @@ export const PUZZLE_REGISTRY: Record<string, PuzzleRegistryEntry> = {
         nameKey: 'cube.name',
         summaryKey: 'cube.summary',
         variants: [
-            { id: '2', size: 2, labelKey: 'cube.variants.2.label', descKey: 'cube.variants.2.desc', enabled: true },
-            { id: '3', size: 3, labelKey: 'cube.variants.3.label', descKey: 'cube.variants.3.desc', enabled: true },
-            { id: '4', size: 4, labelKey: 'cube.variants.4.label', descKey: 'cube.variants.4.desc', enabled: true },
-            { id: '5', size: 5, labelKey: 'cube.variants.5.label', descKey: 'cube.variants.5.desc', enabled: true },
+            { id: '2', size: 2, labelKey: 'cube.variants.2.label', descKey: 'cube.variants.2.desc', pieceCount: 8, turnAngleDeg: 90, enabled: true },
+            { id: '3', size: 3, labelKey: 'cube.variants.3.label', descKey: 'cube.variants.3.desc', pieceCount: 27, turnAngleDeg: 90, enabled: true },
+            { id: '4', size: 4, labelKey: 'cube.variants.4.label', descKey: 'cube.variants.4.desc', pieceCount: 64, turnAngleDeg: 90, enabled: true },
+            { id: '5', size: 5, labelKey: 'cube.variants.5.label', descKey: 'cube.variants.5.desc', pieceCount: 125, turnAngleDeg: 90, enabled: true },
         ],
         defaultVariant: '3',
         createPuzzle: (variantId: string): CreatedPuzzle => {
@@ -60,7 +62,7 @@ export const PUZZLE_REGISTRY: Record<string, PuzzleRegistryEntry> = {
         nameKey: 'mirror.name',
         summaryKey: 'mirror.summary',
         variants: [
-            { id: '3', size: 3, labelKey: 'mirror.variants.3.label', descKey: 'mirror.variants.3.desc', enabled: true },
+            { id: '3', size: 3, labelKey: 'mirror.variants.3.label', descKey: 'mirror.variants.3.desc', pieceCount: 27, turnAngleDeg: 90, enabled: true },
         ],
         defaultVariant: '3',
         createPuzzle: (): CreatedPuzzle => ({
@@ -74,7 +76,7 @@ export const PUZZLE_REGISTRY: Record<string, PuzzleRegistryEntry> = {
         nameKey: 'pyraminx.name',
         summaryKey: 'pyraminx.summary',
         variants: [
-            { id: '3', size: 3, labelKey: 'pyraminx.variants.3.label', descKey: 'pyraminx.variants.3.desc', enabled: true },
+            { id: '3', size: 3, labelKey: 'pyraminx.variants.3.label', descKey: 'pyraminx.variants.3.desc', pieceCount: 14, turnAngleDeg: 120, enabled: true },
         ],
         defaultVariant: '3',
         createPuzzle: (): CreatedPuzzle => ({
@@ -88,7 +90,7 @@ export const PUZZLE_REGISTRY: Record<string, PuzzleRegistryEntry> = {
         nameKey: 'skewb.name',
         summaryKey: 'skewb.summary',
         variants: [
-            { id: '2', size: 2, labelKey: 'skewb.variants.2.label', descKey: 'skewb.variants.2.desc', enabled: true },
+            { id: '2', size: 2, labelKey: 'skewb.variants.2.label', descKey: 'skewb.variants.2.desc', pieceCount: 14, turnAngleDeg: 120, enabled: true },
         ],
         defaultVariant: '2',
         createPuzzle: (): CreatedPuzzle => ({
@@ -102,7 +104,7 @@ export const PUZZLE_REGISTRY: Record<string, PuzzleRegistryEntry> = {
         nameKey: 'megaminx.name',
         summaryKey: 'megaminx.summary',
         variants: [
-            { id: '3', size: 3, labelKey: 'megaminx.variants.3.label', descKey: 'megaminx.variants.3.desc', enabled: true },
+            { id: '3', size: 3, labelKey: 'megaminx.variants.3.label', descKey: 'megaminx.variants.3.desc', pieceCount: 62, turnAngleDeg: 72, enabled: true },
         ],
         defaultVariant: '3',
         createPuzzle: (): CreatedPuzzle => ({

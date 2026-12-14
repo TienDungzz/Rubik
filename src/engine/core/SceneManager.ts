@@ -10,6 +10,9 @@ export interface SceneManagerOptions {
     initialTheme?: ResolvedTheme;
     autoSnap?: boolean;
     speedRadPerSec?: number;
+    previewMode?: boolean;
+    autoRotate?: boolean;
+    transparentBackground?: boolean;
     onReady?: () => void;
     onSolved?: () => void;
     onHistoryChange?: (moveCount: number) => void;
@@ -30,12 +33,15 @@ export class SceneManager {
     private frameId: number | null = null;
     private puzzle: BasePuzzle | null = null;
     private currentTheme: ResolvedTheme;
+    private readonly previewMode: boolean;
+    private readonly autoRotate: boolean;
+    private readonly transparentBackground: boolean;
 
     private readonly scene: THREE.Scene;
     private readonly camera: THREE.PerspectiveCamera;
     private readonly renderer: THREE.WebGLRenderer;
     private readonly cameraController: CameraController;
-    private readonly raycastController: RaycastController;
+    private readonly raycastController: RaycastController | null = null;
     private readonly clock: THREE.Clock;
     private readonly animationQueue: AnimationQueue<PuzzleMove, LayerRotationContext | undefined>;
 
@@ -52,6 +58,9 @@ export class SceneManager {
             initialTheme = 'dark',
             autoSnap = true,
             speedRadPerSec = 7.5,
+            previewMode = false,
+            autoRotate = false,
+            transparentBackground = false,
             onReady,
             onSolved,
             onHistoryChange,
@@ -59,48 +68,60 @@ export class SceneManager {
     ) {
         this.container = container;
         this.currentTheme = initialTheme;
+        this.previewMode = previewMode;
+        this.autoRotate = autoRotate;
+        this.transparentBackground = transparentBackground;
         this.onReady = onReady;
         this.onSolved = onSolved;
 
         const themeCfg = SCENE_THEMES[initialTheme];
         this.scene = new THREE.Scene();
-        this.scene.background = new THREE.Color(themeCfg.backgroundColor);
-        this.scene.fog = new THREE.FogExp2(themeCfg.fogColor, themeCfg.fogDensity);
+        if (!transparentBackground) {
+            this.scene.background = new THREE.Color(themeCfg.backgroundColor);
+            this.scene.fog = new THREE.FogExp2(themeCfg.fogColor, themeCfg.fogDensity);
+        }
 
         const width = container.clientWidth || window.innerWidth;
         const height = container.clientHeight || window.innerHeight;
-        this.camera = new THREE.PerspectiveCamera(60, width / height, 0.1, 1000);
+        this.camera = new THREE.PerspectiveCamera(previewMode ? 48 : 60, width / height, 0.1, 1000);
 
-        this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+        this.renderer = new THREE.WebGLRenderer({
+            antialias: true,
+            alpha: transparentBackground,
+        });
         this.renderer.setSize(width, height);
         this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
         this.renderer.outputColorSpace = THREE.SRGBColorSpace;
-        this.renderer.shadowMap.enabled = true;
+        this.renderer.shadowMap.enabled = !previewMode;
         this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
         this.container.appendChild(this.renderer.domElement);
 
         this.cameraController = new CameraController(this.camera, this.renderer.domElement, {
-            autoSnap,
+            autoSnap: previewMode ? false : autoSnap,
+            noZoom: previewMode,
         });
-        this.raycastController = new RaycastController({
-            camera: this.camera,
-            domElement: this.renderer.domElement,
-            getTargets: () => (this.puzzle ? this.puzzle.group.children : []),
-            onDragStart: () => this.cameraController.setEnabled(false),
-            onDragEnd: () => this.cameraController.setEnabled(true),
-            onDragTwist: (hitPiece, faceNormalWorld, dragDirWorld, hitPointWorld) => {
-                if (!this.puzzle || this.isDisposed) return;
-                const move = this.puzzle.resolveDragMove(
-                    hitPiece,
-                    faceNormalWorld,
-                    dragDirWorld,
-                    hitPointWorld
-                );
-                if (move) {
-                    this.animationQueue.enqueue(move);
-                }
-            },
-        });
+
+        if (!previewMode) {
+            this.raycastController = new RaycastController({
+                camera: this.camera,
+                domElement: this.renderer.domElement,
+                getTargets: () => (this.puzzle ? this.puzzle.group.children : []),
+                onDragStart: () => this.cameraController.setEnabled(false),
+                onDragEnd: () => this.cameraController.setEnabled(true),
+                onDragTwist: (hitPiece, faceNormalWorld, dragDirWorld, hitPointWorld) => {
+                    if (!this.puzzle || this.isDisposed) return;
+                    const move = this.puzzle.resolveDragMove(
+                        hitPiece,
+                        faceNormalWorld,
+                        dragDirWorld,
+                        hitPointWorld
+                    );
+                    if (move) {
+                        this.animationQueue.enqueue(move);
+                    }
+                },
+            });
+        }
         this.clock = new THREE.Clock();
 
         this.initEnvironment();
@@ -173,18 +194,20 @@ export class SceneManager {
         this.currentTheme = resolvedTheme;
         const cfg = SCENE_THEMES[resolvedTheme];
 
-        if (this.scene.background instanceof THREE.Color) {
-            this.scene.background.setHex(cfg.backgroundColor);
-        } else {
-            this.scene.background = new THREE.Color(cfg.backgroundColor);
+        if (!this.transparentBackground) {
+            if (this.scene.background instanceof THREE.Color) {
+                this.scene.background.setHex(cfg.backgroundColor);
+            } else {
+                this.scene.background = new THREE.Color(cfg.backgroundColor);
+            }
+
+            if (this.scene.fog instanceof THREE.FogExp2) {
+                this.scene.fog.color.setHex(cfg.fogColor);
+                this.scene.fog.density = cfg.fogDensity;
+            }
         }
 
-        if (this.scene.fog instanceof THREE.FogExp2) {
-            this.scene.fog.color.setHex(cfg.fogColor);
-            this.scene.fog.density = cfg.fogDensity;
-        }
-
-        this.starMesh.visible = cfg.showStars;
+        this.starMesh.visible = !this.previewMode && cfg.showStars;
         this.starMesh.material.color.setHex(cfg.starColor);
 
         this.ambientLight.color.setHex(cfg.ambientColor);
@@ -227,6 +250,7 @@ export class SceneManager {
         this.camera.lookAt(puzzle.group.position);
 
         this.floorPlane.position.y = puzzle.getFloorOffsetY();
+        this.floorPlane.visible = !this.previewMode;
 
         if (scrambleMovesCount !== 0) {
             puzzle.scramble(scrambleMovesCount);
@@ -289,6 +313,10 @@ export class SceneManager {
             if (this.starMesh.visible) {
                 this.starMesh.rotation.y = elapsed * 0.02;
             }
+            if (this.autoRotate && this.puzzle && !this.cameraController.isUserDragging) {
+                this.puzzle.group.rotation.y += delta * 0.5;
+                this.puzzle.group.rotation.x = Math.sin(elapsed * 0.7) * 0.22;
+            }
             this.animationQueue.update(delta);
             this.cameraController.update();
             this.renderer.render(this.scene, this.camera);
@@ -305,7 +333,7 @@ export class SceneManager {
         }
         window.removeEventListener('resize', this.handleResize);
         this.animationQueue.clear();
-        this.raycastController.dispose();
+        this.raycastController?.dispose();
         this.cameraController.dispose();
 
         if (this.puzzle) {
