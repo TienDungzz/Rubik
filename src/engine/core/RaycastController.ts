@@ -9,7 +9,8 @@ export interface RaycastControllerOptions {
     onDragTwist: (
         hitPiece: THREE.Object3D,
         faceNormalWorld: THREE.Vector3,
-        dragDirWorld: THREE.Vector3
+        dragDirWorld: THREE.Vector3,
+        hitPointWorld: THREE.Vector3
     ) => void;
     dragThresholdPx?: number;
 }
@@ -142,7 +143,8 @@ export class RaycastController {
         this.onDragTwist(
             this.activeDrag.hitPiece,
             this.activeDrag.faceNormalWorld,
-            dragDirWorld.normalize()
+            dragDirWorld.normalize(),
+            this.activeDrag.hitPointWorld
         );
     }
 

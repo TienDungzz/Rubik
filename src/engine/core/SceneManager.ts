@@ -88,9 +88,14 @@ export class SceneManager {
             getTargets: () => (this.puzzle ? this.puzzle.group.children : []),
             onDragStart: () => this.cameraController.setEnabled(false),
             onDragEnd: () => this.cameraController.setEnabled(true),
-            onDragTwist: (hitPiece, faceNormalWorld, dragDirWorld) => {
+            onDragTwist: (hitPiece, faceNormalWorld, dragDirWorld, hitPointWorld) => {
                 if (!this.puzzle || this.isDisposed) return;
-                const move = this.puzzle.resolveDragMove(hitPiece, faceNormalWorld, dragDirWorld);
+                const move = this.puzzle.resolveDragMove(
+                    hitPiece,
+                    faceNormalWorld,
+                    dragDirWorld,
+                    hitPointWorld
+                );
                 if (move) {
                     this.animationQueue.enqueue(move);
                 }

@@ -132,7 +132,8 @@ export abstract class BasePuzzle {
     resolveDragMove(
         _hitPiece: THREE.Object3D,
         _faceNormalWorld: THREE.Vector3,
-        _dragDirWorld: THREE.Vector3
+        _dragDirWorld: THREE.Vector3,
+        _hitPointWorld?: THREE.Vector3
     ): PuzzleMove | null {
         return null;
     }
