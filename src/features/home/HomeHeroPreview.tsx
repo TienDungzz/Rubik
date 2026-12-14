@@ -7,9 +7,16 @@ import { useTheme } from '../../hooks/useTheme';
 export interface HomeHeroPreviewProps {
     puzzleId: string;
     variantId: string;
+    pieceCount: number;
+    turnAngleDeg: number;
 }
 
-export default function HomeHeroPreview({ puzzleId, variantId }: HomeHeroPreviewProps) {
+export default function HomeHeroPreview({
+    puzzleId,
+    variantId,
+    pieceCount,
+    turnAngleDeg,
+}: HomeHeroPreviewProps) {
     const containerRef = useRef<HTMLDivElement | null>(null);
     const managerRef = useRef<SceneManager | null>(null);
     const { resolvedTheme } = useTheme();
@@ -56,14 +63,20 @@ export default function HomeHeroPreview({ puzzleId, variantId }: HomeHeroPreview
     }, [resolvedTheme]);
 
     return (
-        <div className="hero-stage">
-            <div className="hero-stage__glow" aria-hidden="true" />
+        <div className="preview-stage">
+            <div className="preview-stage__glow" aria-hidden="true" />
             <div
                 ref={containerRef}
-                className="hero-stage__canvas"
-                aria-label={t('hero.previewAria')}
+                className="preview-stage__canvas"
+                aria-label={t('preview.aria')}
             />
-            <span className="hero-stage__hint">{t('hero.dragHint')}</span>
+            <div className="preview-stage__pedestal" aria-hidden="true" />
+            <div className="preview-stage__footer">
+                <span className="preview-stage__specs">
+                    {t('preview.specs', { pieces: pieceCount, angle: turnAngleDeg })}
+                </span>
+                <span className="preview-stage__hint">{t('preview.dragHint')}</span>
+            </div>
         </div>
     );
 }

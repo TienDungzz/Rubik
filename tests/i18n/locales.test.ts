@@ -33,7 +33,7 @@ describe('i18n locales', () => {
         expect(i18n.t('common:nav.back')).toBe('Quay lại');
 
         await i18n.changeLanguage('en');
-        expect(i18n.t('home:startButton')).toBe('Start Puzzle');
+        expect(i18n.t('home:startButton')).toBe('Start Solving');
         expect(i18n.t('common:nav.back')).toBe('Back');
     });
 });
