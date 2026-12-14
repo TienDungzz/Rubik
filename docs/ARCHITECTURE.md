@@ -19,4 +19,7 @@
 - `src/engine/puzzles/BasePuzzle.ts`: Shared interface/base class for twisty puzzles.
 - `src/engine/puzzles/CubePuzzle.ts`: `NxN` cube implementation (`2x2`–`5x5` with 6-face sticker uniformity win detection and drag-to-twist).
 - `src/engine/puzzles/MirrorCubePuzzle.ts`: `3x3` asymmetric bump cube variant using logical grid tracking.
+- `src/engine/puzzles/PyraminxPuzzle.ts`: 4-face tetrahedral puzzle (`120°` body & tip twists) built via `polyhedronSlicer.ts`.
+- `src/engine/puzzles/SkewbPuzzle.ts`: Diagonal corner-turning cube (`120°` twists) built via `polyhedronSlicer.ts`.
+- `src/engine/utils/polyhedronSlicer.ts`: Half-space polygon clipping and grouped Three.js geometry generator for arbitrary convex polyhedra.
 - `src/hooks/usePuzzleEngine.ts`: Bridges `SceneManager` lifecycle and callbacks (`onReady`, `onSolved`) to React components.

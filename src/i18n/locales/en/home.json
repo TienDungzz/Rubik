@@ -2,5 +2,10 @@
   "title": "Rubik 3D",
   "subtitle": "Select your challenge",
   "puzzleTypeLabel": "Select puzzle type",
+  "categories": {
+    "classic": "Classic Cubes",
+    "shape": "Shape Mods",
+    "polyhedral": "Polyhedral Puzzles"
+  },
   "startButton": "Start Puzzle"
 }

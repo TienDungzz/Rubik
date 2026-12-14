@@ -1,6 +1,10 @@
 import type { BasePuzzle } from '../engine/puzzles/BasePuzzle';
 import { CubePuzzle } from '../engine/puzzles/CubePuzzle';
 import { MirrorCubePuzzle } from '../engine/puzzles/MirrorCubePuzzle';
+import { PyraminxPuzzle } from '../engine/puzzles/PyraminxPuzzle';
+import { SkewbPuzzle } from '../engine/puzzles/SkewbPuzzle';
+
+export type PuzzleCategory = 'classic' | 'shape' | 'polyhedral';
 
 export interface PuzzleVariantConfig {
     id: string;
@@ -17,16 +21,22 @@ export interface CreatedPuzzle {
 
 export interface PuzzleRegistryEntry {
     id: string;
+    category: PuzzleCategory;
     nameKey: string;
+    summaryKey: string;
     variants: PuzzleVariantConfig[];
     defaultVariant: string;
     createPuzzle: (variantId: string) => CreatedPuzzle;
 }
 
+export const PUZZLE_CATEGORIES: readonly PuzzleCategory[] = ['classic', 'shape', 'polyhedral'];
+
 export const PUZZLE_REGISTRY: Record<string, PuzzleRegistryEntry> = {
     cube: {
         id: 'cube',
+        category: 'classic',
         nameKey: 'cube.name',
+        summaryKey: 'cube.summary',
         variants: [
             { id: '2', size: 2, labelKey: 'cube.variants.2.label', descKey: 'cube.variants.2.desc', enabled: true },
             { id: '3', size: 3, labelKey: 'cube.variants.3.label', descKey: 'cube.variants.3.desc', enabled: true },
@@ -45,7 +55,9 @@ export const PUZZLE_REGISTRY: Record<string, PuzzleRegistryEntry> = {
     },
     mirror: {
         id: 'mirror',
+        category: 'shape',
         nameKey: 'mirror.name',
+        summaryKey: 'mirror.summary',
         variants: [
             { id: '3', size: 3, labelKey: 'mirror.variants.3.label', descKey: 'mirror.variants.3.desc', enabled: true },
         ],
@@ -53,6 +65,34 @@ export const PUZZLE_REGISTRY: Record<string, PuzzleRegistryEntry> = {
         createPuzzle: (): CreatedPuzzle => ({
             puzzle: new MirrorCubePuzzle(),
             scrambleMovesCount: 25,
+        }),
+    },
+    pyraminx: {
+        id: 'pyraminx',
+        category: 'polyhedral',
+        nameKey: 'pyraminx.name',
+        summaryKey: 'pyraminx.summary',
+        variants: [
+            { id: '3', size: 3, labelKey: 'pyraminx.variants.3.label', descKey: 'pyraminx.variants.3.desc', enabled: true },
+        ],
+        defaultVariant: '3',
+        createPuzzle: (): CreatedPuzzle => ({
+            puzzle: new PyraminxPuzzle(),
+            scrambleMovesCount: 16,
+        }),
+    },
+    skewb: {
+        id: 'skewb',
+        category: 'polyhedral',
+        nameKey: 'skewb.name',
+        summaryKey: 'skewb.summary',
+        variants: [
+            { id: '2', size: 2, labelKey: 'skewb.variants.2.label', descKey: 'skewb.variants.2.desc', enabled: true },
+        ],
+        defaultVariant: '2',
+        createPuzzle: (): CreatedPuzzle => ({
+            puzzle: new SkewbPuzzle(),
+            scrambleMovesCount: 15,
         }),
     },
 };

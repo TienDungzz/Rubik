@@ -2,5 +2,10 @@
   "title": "Rubik 3D",
   "subtitle": "Chọn thử thách của bạn",
   "puzzleTypeLabel": "Chọn loại Rubik",
+  "categories": {
+    "classic": "Dòng Lập Phương Cổ Điển",
+    "shape": "Biến Thể Hình Khối",
+    "polyhedral": "Khối Đa Diện"
+  },
   "startButton": "Bắt đầu giải"
 }

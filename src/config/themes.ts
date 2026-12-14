@@ -18,6 +18,7 @@ export interface SceneThemeConfig {
     innerPlasticColor: number;
     mirrorSurfaceColor: number;
     cubeFaceColors: readonly [number, number, number, number, number, number];
+    pyraminxFaceColors: readonly [number, number, number, number];
 }
 
 export const THEME_STORAGE_KEY = 'rubik-color-scheme';
@@ -41,6 +42,8 @@ export const SCENE_THEMES: Record<ResolvedTheme, SceneThemeConfig> = {
         mirrorSurfaceColor: 0xdbe4ee,
         // Right (+X), Left (-X), Top (+Y), Bottom (-Y), Front (+Z), Back (-Z)
         cubeFaceColors: [0xff4d4d, 0xffa500, 0xffffff, 0xffff00, 0x00ff00, 0x0000ff],
+        // Bottom, Right-Back, Left-Back, Front
+        pyraminxFaceColors: [0xffff00, 0x0000ff, 0xff4d4d, 0x00ff00],
     },
     light: {
         backgroundColor: 0xeef2f7,
@@ -59,6 +62,7 @@ export const SCENE_THEMES: Record<ResolvedTheme, SceneThemeConfig> = {
         innerPlasticColor: 0x2d3748,
         mirrorSurfaceColor: 0x94a3b8,
         cubeFaceColors: [0xef4444, 0xf97316, 0xf8fafc, 0xeab308, 0x22c55e, 0x2563eb],
+        pyraminxFaceColors: [0xeab308, 0x2563eb, 0xef4444, 0x22c55e],
     },
 };
 

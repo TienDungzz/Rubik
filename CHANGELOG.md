@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-14
+
+### Added
+- Convex polyhedron half-space plane slicer (`src/engine/utils/polyhedronSlicer.ts`) with grouped sticker geometry builder and shared `arePolyhedralFacesUniform()` solve validator.
+- `PyraminxPuzzle` (14 pieces: 4 tips, 6 edges, 4 axial centers; `120°` axial and tip twists).
+- `SkewbPuzzle` (14 pieces: 8 corners, 6 diamond centers; `120°` diagonal corner turns).
+- Categorized Puzzle Catalog on `HomePage` (`Classic Cubes`, `Shape Mods`, `Polyhedral Puzzles`) with `PuzzleCard` geometric icons and localized summaries.
+- Direct `hitPointWorld` raycast drag support across polyhedral puzzles.
+- Unit tests for `PyraminxPuzzle` and `SkewbPuzzle` (`tests/engine/pyraminxPuzzle.test.ts`, `tests/engine/skewbPuzzle.test.ts`).
+
 ## [0.5.0] - 2026-12-14
 
 ### Added

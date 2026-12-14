@@ -1,6 +1,7 @@
 {
   "cube": {
     "name": "Rubik's Cube",
+    "summary": "Classic 6-face 90° orthogonal twisty cube",
     "variants": {
       "2": {
         "label": "2x2",
@@ -22,10 +23,31 @@
   },
   "mirror": {
     "name": "Mirror Cube",
+    "summary": "Metallic shape-shifting 3x3 solved by form",
     "variants": {
       "3": {
         "label": "3x3 Mirror",
         "desc": "Metallic shape mod"
+      }
+    }
+  },
+  "pyraminx": {
+    "name": "Pyraminx",
+    "summary": "4-face regular tetrahedron with 120° axial twists",
+    "variants": {
+      "3": {
+        "label": "3-Layer Tetrahedron",
+        "desc": "Tips + body"
+      }
+    }
+  },
+  "skewb": {
+    "name": "Skewb",
+    "summary": "Corner-turning cube rotating 120° along 4 diagonals",
+    "variants": {
+      "2": {
+        "label": "Standard Skewb",
+        "desc": "Corner-turning"
       }
     }
   }

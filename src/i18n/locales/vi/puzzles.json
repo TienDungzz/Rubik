@@ -1,6 +1,7 @@
 {
   "cube": {
     "name": "Khối Lập Phương",
+    "summary": "Xoay 6 mặt theo góc 90° chuẩn kinh điển",
     "variants": {
       "2": {
         "label": "2x2",
@@ -22,10 +23,31 @@
   },
   "mirror": {
     "name": "Mirror Cube",
+    "summary": "Giải theo kích thước lệch khối với bề mặt kim loại",
     "variants": {
       "3": {
         "label": "3x3 Mirror",
         "desc": "Biến hình kim loại"
+      }
+    }
+  },
+  "pyraminx": {
+    "name": "Pyraminx",
+    "summary": "Khối tứ diện 4 mặt xoay 120° quanh 4 đỉnh",
+    "variants": {
+      "3": {
+        "label": "Tứ diện 3 tầng",
+        "desc": "4 đỉnh + thân"
+      }
+    }
+  },
+  "skewb": {
+    "name": "Skewb",
+    "summary": "Lập phương cắt chéo xoay 120° quanh 4 đường chéo",
+    "variants": {
+      "2": {
+        "label": "Skewb Chuẩn",
+        "desc": "Xoay góc"
       }
     }
   }
