@@ -1,8 +1,7 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import TopBar from '../../components/layout/TopBar';
-import SettingsModal from '../../components/settings/SettingsModal';
 import { KEYBOARD_MOVE_MAP } from '../../config/constants';
 import { usePuzzleEngine } from '../../hooks/usePuzzleEngine';
 import { useSettings } from '../../hooks/useSettings';
@@ -24,7 +23,6 @@ export default function PlayPage() {
     const { resolvedTheme } = useTheme();
     const { autoSnap, rotationSpeed } = useSettings();
     const { t } = useTranslation('common');
-    const [isSettingsOpen, setIsSettingsOpen] = useState(false);
 
     const timer = useTimer();
 
@@ -62,7 +60,6 @@ export default function PlayPage() {
 
     useEffect(() => {
         const handleKeyDown = (e: KeyboardEvent) => {
-            if (isSettingsOpen) return;
             const moveType = KEYBOARD_MOVE_MAP[e.key.toLowerCase()];
             if (moveType) {
                 triggerViewMove(moveType, e.shiftKey);
@@ -71,13 +68,14 @@ export default function PlayPage() {
 
         window.addEventListener('keydown', handleKeyDown);
         return () => window.removeEventListener('keydown', handleKeyDown);
-    }, [triggerViewMove, isSettingsOpen]);
+    }, [triggerViewMove]);
 
     return (
         <div style={{ width: '100%', height: '100%', overflow: 'hidden', position: 'relative' }}>
             <div ref={mountRef} style={{ width: '100%', height: '100%', display: 'block' }} />
 
             <TopBar
+                showGameplaySettings
                 leftSlot={
                     <button type="button" className="back-btn" onClick={() => navigate('/')}>
                         &larr; {t('nav.back')}
@@ -93,7 +91,6 @@ export default function PlayPage() {
                     onUndo={undo}
                     onScramble={handleScramble}
                     onReset={handleReset}
-                    onOpenSettings={() => setIsSettingsOpen(true)}
                 />
             )}
 
@@ -111,8 +108,6 @@ export default function PlayPage() {
                     onBack={() => navigate('/')}
                 />
             )}
-
-            <SettingsModal isOpen={isSettingsOpen} onClose={() => setIsSettingsOpen(false)} />
         </div>
     );
 }
