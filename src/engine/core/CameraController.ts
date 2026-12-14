@@ -35,10 +35,12 @@ export class CameraController {
         this.controls.noZoom = false;
         this.controls.dynamicDampingFactor = 0.1;
         this.controls.minDistance = 3;
-        this.controls.maxDistance = 20;
+        this.controls.maxDistance = 24;
 
         this.handlePointerDown = () => {
-            this.isDragging = true;
+            if (this.controls.enabled) {
+                this.isDragging = true;
+            }
         };
         this.handlePointerUp = () => {
             this.isDragging = false;
@@ -48,8 +50,19 @@ export class CameraController {
         window.addEventListener('pointerup', this.handlePointerUp);
     }
 
+    setEnabled(enabled: boolean): void {
+        this.controls.enabled = enabled;
+        if (!enabled) {
+            this.isDragging = false;
+        }
+    }
+
+    setAutoSnap(enabled: boolean): void {
+        this.autoSnap = enabled;
+    }
+
     update(): void {
-        if (this.autoSnap && !this.isDragging) {
+        if (this.autoSnap && !this.isDragging && this.controls.enabled) {
             const closestUp = findClosestVector(this.camera.up, UP_AXES);
             if (closestUp) {
                 this.camera.up.lerp(closestUp, 0.08).normalize();
