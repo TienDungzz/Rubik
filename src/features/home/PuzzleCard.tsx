@@ -26,6 +26,13 @@ function PuzzleIcon({ puzzleId }: { puzzleId: string }) {
                     <polygon points="12 4 20 12 12 20 4 12" />
                 </svg>
             );
+        case 'megaminx':
+            return (
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true">
+                    <polygon points="12 2 21 8.5 17.5 19.5 6.5 19.5 3 8.5" />
+                    <polygon points="12 6.5 16.5 10 14.8 15.5 9.2 15.5 7.5 10" />
+                </svg>
+            );
         case 'mirror':
             return (
                 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true">

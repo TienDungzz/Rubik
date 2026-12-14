@@ -50,5 +50,15 @@
         "desc": "Xoay góc"
       }
     }
+  },
+  "megaminx": {
+    "name": "Megaminx",
+    "summary": "Khối 12 mặt ngũ giác đều xoay 72° (62 mảnh)",
+    "variants": {
+      "3": {
+        "label": "Thập nhị diện",
+        "desc": "12 mặt màu"
+      }
+    }
   }
 }

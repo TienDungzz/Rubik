@@ -19,6 +19,7 @@ export interface SceneThemeConfig {
     mirrorSurfaceColor: number;
     cubeFaceColors: readonly [number, number, number, number, number, number];
     pyraminxFaceColors: readonly [number, number, number, number];
+    megaminxFaceColors: readonly number[];
 }
 
 export const THEME_STORAGE_KEY = 'rubik-color-scheme';
@@ -44,6 +45,20 @@ export const SCENE_THEMES: Record<ResolvedTheme, SceneThemeConfig> = {
         cubeFaceColors: [0xff4d4d, 0xffa500, 0xffffff, 0xffff00, 0x00ff00, 0x0000ff],
         // Bottom, Right-Back, Left-Back, Front
         pyraminxFaceColors: [0xffff00, 0x0000ff, 0xff4d4d, 0x00ff00],
+        megaminxFaceColors: [
+            0xffffff, // Top: White
+            0x64748b, // Bottom: Slate
+            0x22c55e, // Upper 0: Green
+            0xef4444, // Upper 1: Red
+            0x2563eb, // Upper 2: Blue
+            0xfacc15, // Upper 3: Yellow
+            0xa855f7, // Upper 4: Purple
+            0xf97316, // Lower 0: Orange
+            0x06b6d4, // Lower 1: Cyan
+            0xf472b6, // Lower 2: Pink
+            0x84cc16, // Lower 3: Lime
+            0xfde68a, // Lower 4: Cream
+        ],
     },
     light: {
         backgroundColor: 0xeef2f7,
@@ -63,6 +78,20 @@ export const SCENE_THEMES: Record<ResolvedTheme, SceneThemeConfig> = {
         mirrorSurfaceColor: 0x94a3b8,
         cubeFaceColors: [0xef4444, 0xf97316, 0xf8fafc, 0xeab308, 0x22c55e, 0x2563eb],
         pyraminxFaceColors: [0xeab308, 0x2563eb, 0xef4444, 0x22c55e],
+        megaminxFaceColors: [
+            0xf8fafc, // Top: Soft White
+            0x475569, // Bottom: Deep Slate
+            0x16a34a, // Upper 0: Green
+            0xdc2626, // Upper 1: Red
+            0x2563eb, // Upper 2: Blue
+            0xeab308, // Upper 3: Yellow
+            0x9333ea, // Upper 4: Purple
+            0xea580c, // Lower 0: Orange
+            0x0891b2, // Lower 1: Cyan
+            0xdb2777, // Lower 2: Pink
+            0x65a30d, // Lower 3: Lime
+            0xd97706, // Lower 4: Amber/Gold
+        ],
     },
 };
 

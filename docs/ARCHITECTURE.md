@@ -21,5 +21,6 @@
 - `src/engine/puzzles/MirrorCubePuzzle.ts`: `3x3` asymmetric bump cube variant using logical grid tracking.
 - `src/engine/puzzles/PyraminxPuzzle.ts`: 4-face tetrahedral puzzle (`120°` body & tip twists) built via `polyhedronSlicer.ts`.
 - `src/engine/puzzles/SkewbPuzzle.ts`: Diagonal corner-turning cube (`120°` twists) built via `polyhedronSlicer.ts`.
+- `src/engine/puzzles/MegaminxPuzzle.ts`: 12-face regular dodecahedron (`72°` pentagonal twists, 62 pieces sharing 13 materials) built via `polyhedronSlicer.ts`.
 - `src/engine/utils/polyhedronSlicer.ts`: Half-space polygon clipping and grouped Three.js geometry generator for arbitrary convex polyhedra.
 - `src/hooks/usePuzzleEngine.ts`: Bridges `SceneManager` lifecycle and callbacks (`onReady`, `onSolved`) to React components.
