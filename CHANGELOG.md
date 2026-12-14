@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-14
+
+### Added
+- `MegaminxPuzzle` (12-face regular dodecahedron with 62 pieces — 12 centers, 30 edges, 20 corners — rotating in `72°` pentagonal steps), sharing 13 materials across pieces for smooth rendering.
+- 12-color Megaminx palettes for both `dark` and `light` themes in `SCENE_THEMES`.
+- Unit tests for `MegaminxPuzzle` (`tests/engine/megaminxPuzzle.test.ts`).
+- Complete `README.md` and `docs/ARCHITECTURE.md` documentation for all supported twisty puzzles (`2x2`–`5x5` Cube, `Mirror Cube`, `Pyraminx`, `Skewb`, `Megaminx`).
+
 ## [0.6.0] - 2026-12-14
 
 ### Added
