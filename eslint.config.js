@@ -26,6 +26,7 @@ export default tseslint.config(
             ...reactHooks.configs.recommended.rules,
             'react/jsx-no-target-blank': 'off',
             'react/prop-types': 'off',
+            '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
             'react-refresh/only-export-components': [
                 'warn',
                 { allowConstantExport: true },
