@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-14
+
+### Added
+- Internationalization (`i18n`) powered by `i18next`, `react-i18next`, and `i18next-browser-languagedetector` with `vi` and `en` translations split by namespace (`common`, `home`, `play`, `puzzles`).
+- `LanguageSwitcher` component in `TopBar` with persistent `localStorage` selection and automatic `<html lang>` synchronization.
+- Translation-driven puzzle variant labels/descriptions in `puzzleRegistry.ts`.
+- Unit tests (`tests/i18n/locales.test.ts`) enforcing 100% key parity between `vi` and `en` across all namespaces.
+
 ## [0.3.0] - 2026-12-14
 
 ### Added
