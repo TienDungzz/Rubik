@@ -1,0 +1,78 @@
+:root {
+  color-scheme: light dark;
+
+  /* Raw light/dark palette tokens */
+  --palette-bg-light: #eef2f7;
+  --palette-bg-dark: #050505;
+
+  --palette-overlay-light: linear-gradient(135deg, rgba(241, 245, 249, 0.96) 0%, rgba(226, 232, 240, 0.96) 100%);
+  --palette-overlay-dark: linear-gradient(135deg, rgba(10, 10, 10, 0.92) 0%, rgba(30, 30, 30, 0.92) 100%);
+
+  --palette-text-light: #0f172a;
+  --palette-text-dark: #f8fafc;
+
+  --palette-text-muted-light: #475569;
+  --palette-text-muted-dark: rgba(255, 255, 255, 0.72);
+
+  --palette-surface-light: rgba(255, 255, 255, 0.78);
+  --palette-surface-dark: rgba(255, 255, 255, 0.1);
+
+  --palette-surface-hover-light: rgba(255, 255, 255, 0.96);
+  --palette-surface-hover-dark: rgba(255, 255, 255, 0.2);
+
+  --palette-control-light: rgba(255, 255, 255, 0.85);
+  --palette-control-dark: rgba(255, 255, 255, 0.15);
+
+  --palette-control-active-light: rgba(203, 213, 225, 0.95);
+  --palette-control-active-dark: rgba(255, 255, 255, 0.4);
+
+  --palette-border-light: rgba(15, 23, 42, 0.16);
+  --palette-border-dark: rgba(255, 255, 255, 0.24);
+
+  --palette-modal-light: rgba(255, 255, 255, 0.94);
+  --palette-modal-dark: rgba(12, 12, 16, 0.88);
+
+  --palette-accent-light: #0284c7;
+  --palette-accent-dark: #00b4db;
+
+  --palette-accent-surface-light: rgba(2, 132, 199, 0.14);
+  --palette-accent-surface-dark: rgba(0, 180, 219, 0.2);
+
+  --palette-shadow-light: rgba(15, 23, 42, 0.14);
+  --palette-shadow-dark: rgba(0, 0, 0, 0.55);
+
+  --palette-instruction-shadow-light: none;
+  --palette-instruction-shadow-dark: 1px 1px 2px rgba(0, 0, 0, 0.8);
+
+  /* Resolved semantic tokens via light-dark() */
+  --bg-canvas: light-dark(var(--palette-bg-light), var(--palette-bg-dark));
+  --bg-overlay: light-dark(var(--palette-overlay-light), var(--palette-overlay-dark));
+  --bg-surface: light-dark(var(--palette-surface-light), var(--palette-surface-dark));
+  --bg-surface-hover: light-dark(var(--palette-surface-hover-light), var(--palette-surface-hover-dark));
+  --bg-control: light-dark(var(--palette-control-light), var(--palette-control-dark));
+  --bg-control-active: light-dark(var(--palette-control-active-light), var(--palette-control-active-dark));
+  --bg-modal: light-dark(var(--palette-modal-light), var(--palette-modal-dark));
+
+  --text-primary: light-dark(var(--palette-text-light), var(--palette-text-dark));
+  --text-muted: light-dark(var(--palette-text-muted-light), var(--palette-text-muted-dark));
+
+  --border-subtle: light-dark(var(--palette-border-light), var(--palette-border-dark));
+  --accent-color: light-dark(var(--palette-accent-light), var(--palette-accent-dark));
+  --accent-surface: light-dark(var(--palette-accent-surface-light), var(--palette-accent-surface-dark));
+  --shadow-color: light-dark(var(--palette-shadow-light), var(--palette-shadow-dark));
+  --title-gradient: light-dark(
+    linear-gradient(90deg, #dc2626, #d97706, #16a34a, #2563eb),
+    linear-gradient(90deg, #ff4d4d, #ffff00, #00ff00, #0000ff)
+  );
+  --title-glow: light-dark(0 2px 12px rgba(15, 23, 42, 0.12), 0 0 15px rgba(255, 255, 255, 0.4));
+
+  accent-color: var(--accent-color);
+}
+
+:root:has(> head > meta[name='color-scheme'][content='dark']) {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name='color-scheme'][content='light']) {
+  color-scheme: light;
+}

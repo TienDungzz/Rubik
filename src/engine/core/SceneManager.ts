@@ -1,10 +1,12 @@
 import * as THREE from 'three';
+import { type ResolvedTheme, SCENE_THEMES } from '../../config/themes';
 import { AnimationQueue } from './AnimationQueue';
 import { CameraController } from './CameraController';
 import type { BasePuzzle } from '../puzzles/BasePuzzle';
 import type { AxisName, LayerRotationContext, PuzzleMove, ViewMoveType } from '../types';
 
 export interface SceneManagerOptions {
+    initialTheme?: ResolvedTheme;
     onReady?: () => void;
     onSolved?: () => void;
 }
@@ -23,6 +25,7 @@ export class SceneManager {
     private isDisposed = false;
     private frameId: number | null = null;
     private puzzle: BasePuzzle | null = null;
+    private currentTheme: ResolvedTheme;
 
     private readonly scene: THREE.Scene;
     private readonly camera: THREE.PerspectiveCamera;
@@ -33,23 +36,30 @@ export class SceneManager {
 
     private starMesh!: THREE.Points<THREE.BufferGeometry, THREE.PointsMaterial>;
     private ambientLight!: THREE.AmbientLight;
+    private hemiLight!: THREE.HemisphereLight;
     private spotLight!: THREE.SpotLight;
     private floorPlane!: THREE.Mesh<THREE.PlaneGeometry, THREE.ShadowMaterial>;
     private readonly handleResize: () => void;
 
-    constructor(container: HTMLElement, { onReady, onSolved }: SceneManagerOptions = {}) {
+    constructor(
+        container: HTMLElement,
+        { initialTheme = 'dark', onReady, onSolved }: SceneManagerOptions = {}
+    ) {
         this.container = container;
+        this.currentTheme = initialTheme;
         this.onReady = onReady;
         this.onSolved = onSolved;
 
+        const themeCfg = SCENE_THEMES[initialTheme];
         this.scene = new THREE.Scene();
-        this.scene.fog = new THREE.FogExp2(0x050505, 0.06);
+        this.scene.background = new THREE.Color(themeCfg.backgroundColor);
+        this.scene.fog = new THREE.FogExp2(themeCfg.fogColor, themeCfg.fogDensity);
 
         const width = container.clientWidth || window.innerWidth;
         const height = container.clientHeight || window.innerHeight;
         this.camera = new THREE.PerspectiveCamera(60, width / height, 0.1, 1000);
 
-        this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
         this.renderer.setSize(width, height);
         this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
         this.renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -61,6 +71,7 @@ export class SceneManager {
         this.clock = new THREE.Clock();
 
         this.initEnvironment();
+        this.applyTheme(initialTheme);
 
         this.animationQueue = new AnimationQueue<PuzzleMove, LayerRotationContext | undefined>({
             speedRadPerSec: 7.5,
@@ -102,6 +113,9 @@ export class SceneManager {
         this.ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
         this.scene.add(this.ambientLight);
 
+        this.hemiLight = new THREE.HemisphereLight(0xffffff, 0x222233, 0.15);
+        this.scene.add(this.hemiLight);
+
         this.spotLight = new THREE.SpotLight(0xffffff, 1.5);
         this.spotLight.position.set(10, 15, 10);
         this.spotLight.angle = Math.PI / 3;
@@ -113,11 +127,45 @@ export class SceneManager {
 
         this.floorPlane = new THREE.Mesh(
             new THREE.PlaneGeometry(30, 30),
-            new THREE.ShadowMaterial({ opacity: 0.2 })
+            new THREE.ShadowMaterial({ opacity: 0.22 })
         );
         this.floorPlane.rotation.x = -Math.PI / 2;
         this.floorPlane.receiveShadow = true;
         this.scene.add(this.floorPlane);
+    }
+
+    applyTheme(resolvedTheme: ResolvedTheme): void {
+        if (this.isDisposed) return;
+        this.currentTheme = resolvedTheme;
+        const cfg = SCENE_THEMES[resolvedTheme];
+
+        if (this.scene.background instanceof THREE.Color) {
+            this.scene.background.setHex(cfg.backgroundColor);
+        } else {
+            this.scene.background = new THREE.Color(cfg.backgroundColor);
+        }
+
+        if (this.scene.fog instanceof THREE.FogExp2) {
+            this.scene.fog.color.setHex(cfg.fogColor);
+            this.scene.fog.density = cfg.fogDensity;
+        }
+
+        this.starMesh.visible = cfg.showStars;
+        this.starMesh.material.color.setHex(cfg.starColor);
+
+        this.ambientLight.color.setHex(cfg.ambientColor);
+        this.ambientLight.intensity = cfg.ambientIntensity;
+
+        this.hemiLight.color.setHex(cfg.hemiSkyColor);
+        this.hemiLight.groundColor.setHex(cfg.hemiGroundColor);
+        this.hemiLight.intensity = cfg.hemiIntensity;
+
+        this.spotLight.color.setHex(cfg.spotColor);
+        this.spotLight.intensity = cfg.spotIntensity;
+
+        this.floorPlane.material.opacity = cfg.floorShadowOpacity;
+
+        this.puzzle?.applyTheme(cfg);
     }
 
     loadPuzzle(puzzle: BasePuzzle, { scrambleMovesCount }: LoadPuzzleOptions = {}): void {
@@ -128,6 +176,7 @@ export class SceneManager {
         }
 
         this.puzzle = puzzle;
+        this.puzzle.applyTheme(SCENE_THEMES[this.currentTheme]);
         this.scene.add(puzzle.group);
 
         const dist = puzzle.getRecommendedCameraDistance();
@@ -148,6 +197,7 @@ export class SceneManager {
         if (!this.puzzle || this.isDisposed) return;
         this.animationQueue.clear();
         this.puzzle.reset();
+        this.puzzle.applyTheme(SCENE_THEMES[this.currentTheme]);
         this.puzzle.scramble(scrambleMovesCount);
     }
 
@@ -182,7 +232,9 @@ export class SceneManager {
             const delta = this.clock.getDelta();
             const elapsed = this.clock.elapsedTime;
 
-            this.starMesh.rotation.y = elapsed * 0.02;
+            if (this.starMesh.visible) {
+                this.starMesh.rotation.y = elapsed * 0.02;
+            }
             this.animationQueue.update(delta);
             this.cameraController.update();
             this.renderer.render(this.scene, this.camera);

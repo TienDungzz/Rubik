@@ -1,7 +1,9 @@
 import { useEffect, useRef } from 'react';
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import TopBar from '../../components/layout/TopBar';
 import { KEYBOARD_MOVE_MAP } from '../../config/constants';
 import { usePuzzleEngine } from '../../hooks/usePuzzleEngine';
+import { useTheme } from '../../hooks/useTheme';
 import MoveControls from './MoveControls';
 import SolvedModal from './SolvedModal';
 
@@ -14,6 +16,7 @@ export default function PlayPage() {
     const location = useLocation();
     const navigate = useNavigate();
     const [searchParams] = useSearchParams();
+    const { resolvedTheme } = useTheme();
 
     const state = location.state as PlayLocationState | null;
     const puzzleId = searchParams.get('puzzle') || 'cube';
@@ -22,7 +25,8 @@ export default function PlayPage() {
     const { isLoading, isSolved, triggerViewMove, resetAndScramble } = usePuzzleEngine(
         mountRef,
         puzzleId,
-        variantId
+        variantId,
+        resolvedTheme
     );
 
     useEffect(() => {
@@ -41,9 +45,13 @@ export default function PlayPage() {
         <div style={{ width: '100%', height: '100%', overflow: 'hidden', position: 'relative' }}>
             <div ref={mountRef} style={{ width: '100%', height: '100%', display: 'block' }} />
 
-            <button type="button" className="back-btn" onClick={() => navigate('/')}>
-                &larr; Back
-            </button>
+            <TopBar
+                leftSlot={
+                    <button type="button" className="back-btn" onClick={() => navigate('/')}>
+                        &larr; Back
+                    </button>
+                }
+            />
 
             {isLoading && <div id="loading">Loading...</div>}
 

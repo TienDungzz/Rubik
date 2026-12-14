@@ -1,22 +1,13 @@
 import * as THREE from 'three';
+import { SCENE_THEMES, type SceneThemeConfig } from '../../config/themes';
 import { BasePuzzle } from './BasePuzzle';
 import type { AxisName, PuzzleMove, ViewMoveType } from '../types';
 import { CARDINAL_AXES, findClosestVector, snapPositionToGrid } from '../utils/math';
 
-// Right (+X), Left (-X), Top (+Y), Bottom (-Y), Front (+Z), Back (-Z)
-const DEFAULT_FACE_COLORS: readonly number[] = [
-    0xff4d4d,
-    0xffa500,
-    0xffffff,
-    0xffff00,
-    0x00ff00,
-    0x0000ff,
-];
-const INNER_PLASTIC_COLOR = 0x111111;
-
 export interface CubePuzzleOptions {
     size?: number;
     faceColors?: readonly number[];
+    innerPlasticColor?: number;
 }
 
 /**
@@ -24,14 +15,21 @@ export interface CubePuzzleOptions {
  */
 export class CubePuzzle extends BasePuzzle {
     public readonly size: number;
-    private readonly faceColors: readonly number[];
+    private faceColors: readonly number[];
+    private innerPlasticColor: number;
     private sharedGeometry: THREE.BoxGeometry | null = null;
-    private sharedMaterials: THREE.MeshStandardMaterial[] = [];
+    private exteriorMaterials: THREE.MeshStandardMaterial[] = [];
+    private interiorMaterial: THREE.MeshStandardMaterial | null = null;
 
-    constructor({ size = 3, faceColors = DEFAULT_FACE_COLORS }: CubePuzzleOptions = {}) {
+    constructor({
+        size = 3,
+        faceColors = SCENE_THEMES.dark.cubeFaceColors,
+        innerPlasticColor = SCENE_THEMES.dark.innerPlasticColor,
+    }: CubePuzzleOptions = {}) {
         super();
         this.size = size;
         this.faceColors = faceColors;
+        this.innerPlasticColor = innerPlasticColor;
         this.buildPieces();
     }
 
@@ -57,14 +55,13 @@ export class CubePuzzle extends BasePuzzle {
         const pieceSize = 0.96;
         this.sharedGeometry = new THREE.BoxGeometry(pieceSize, pieceSize, pieceSize);
 
-        const exteriorMaterials = this.faceColors.map(
+        this.exteriorMaterials = this.faceColors.map(
             (color) => new THREE.MeshStandardMaterial({ color, roughness: 0.2, metalness: 0.05 })
         );
-        const interiorMaterial = new THREE.MeshStandardMaterial({
-            color: INNER_PLASTIC_COLOR,
+        this.interiorMaterial = new THREE.MeshStandardMaterial({
+            color: this.innerPlasticColor,
             roughness: 0.8,
         });
-        this.sharedMaterials = [...exteriorMaterials, interiorMaterial];
 
         const positions = this.getLayerCoordinates();
         const boundMax = positions[positions.length - 1];
@@ -83,7 +80,7 @@ export class CubePuzzle extends BasePuzzle {
                     ];
 
                     const pieceMaterials = isExteriorFace.map((isExt, faceIdx) =>
-                        isExt ? exteriorMaterials[faceIdx] : interiorMaterial
+                        isExt ? this.exteriorMaterials[faceIdx] : this.interiorMaterial!
                     );
 
                     const piece = new THREE.Mesh(this.sharedGeometry, pieceMaterials);
@@ -96,6 +93,19 @@ export class CubePuzzle extends BasePuzzle {
                 }
             }
         }
+    }
+
+    applyTheme(theme: SceneThemeConfig): void {
+        this.faceColors = theme.cubeFaceColors;
+        this.innerPlasticColor = theme.innerPlasticColor;
+
+        this.exteriorMaterials.forEach((material, idx) => {
+            const nextColor = theme.cubeFaceColors[idx];
+            if (nextColor !== undefined) {
+                material.color.setHex(nextColor);
+            }
+        });
+        this.interiorMaterial?.color.setHex(theme.innerPlasticColor);
     }
 
     selectLayerPieces(axis: AxisName, layerValue: number): THREE.Object3D[] {
@@ -190,9 +200,11 @@ export class CubePuzzle extends BasePuzzle {
     protected disposeResources(): void {
         this.sharedGeometry?.dispose();
         this.sharedGeometry = null;
-        for (const material of this.sharedMaterials) {
+        for (const material of this.exteriorMaterials) {
             material.dispose();
         }
-        this.sharedMaterials = [];
+        this.exteriorMaterials = [];
+        this.interiorMaterial?.dispose();
+        this.interiorMaterial = null;
     }
 }
