@@ -1,7 +1,13 @@
 {
   "title": "Rubik 3D",
-  "subtitle": "Chọn thử thách của bạn",
+  "subtitle": "Khám phá bộ sưu tập khối xoay 3D tương tác — chạm trực tiếp hoặc chọn biến thể để bắt đầu.",
   "puzzleTypeLabel": "Chọn loại Rubik",
+  "hero": {
+    "badge": "3D Twisty Puzzles",
+    "specs": "{{pieces}} mảnh · góc xoay {{angle}}°",
+    "dragHint": "Kéo để xoay xem trước 3D",
+    "previewAria": "Xem trước mô hình Rubik 3D"
+  },
   "categories": {
     "classic": "Dòng Lập Phương Cổ Điển",
     "shape": "Biến Thể Hình Khối",

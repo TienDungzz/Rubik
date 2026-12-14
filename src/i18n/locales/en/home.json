@@ -1,7 +1,13 @@
 {
   "title": "Rubik 3D",
-  "subtitle": "Select your challenge",
+  "subtitle": "Explore an interactive 3D twisty puzzle collection — inspect live in 3D or pick a variant to solve.",
   "puzzleTypeLabel": "Select puzzle type",
+  "hero": {
+    "badge": "3D Twisty Puzzles",
+    "specs": "{{pieces}} pieces · {{angle}}° turns",
+    "dragHint": "Drag to inspect 3D",
+    "previewAria": "Interactive 3D puzzle preview"
+  },
   "categories": {
     "classic": "Classic Cubes",
     "shape": "Shape Mods",
