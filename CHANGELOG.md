@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-14
+
+### Added
+- Live interactive 3D hero showcase (`HomeHeroPreview`) reusing `SceneManager` in `previewMode` (auto-orbit, transparent backdrop, drag-to-inspect, synced with active Light/Dark theme and selected puzzle variant).
+- Vivid multi-color isometric/faceted SVG illustrations (`PuzzleIllustration`) with hover/selection animations on every `PuzzleCard`.
+- Piece count and turn-angle specs metadata in `puzzleRegistry.ts` and localized hero labels in `vi`/`en`.
+
 ## [1.0.0] - 2026-12-14
 
 ### Added
