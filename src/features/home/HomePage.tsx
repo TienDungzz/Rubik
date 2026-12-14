@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import TopBar from '../../components/layout/TopBar';
 import { PUZZLE_REGISTRY } from '../../config/puzzleRegistry';
 
 export default function HomePage() {
@@ -16,6 +17,8 @@ export default function HomePage() {
 
     return (
         <div className="overlay-container">
+            <TopBar />
+
             <motion.h1
                 className="home-title"
                 initial={{ opacity: 0, y: -50 }}
@@ -26,7 +29,7 @@ export default function HomePage() {
             </motion.h1>
 
             <motion.p
-                style={{ marginBottom: '2rem', fontSize: '1.2rem', opacity: 0.8 }}
+                className="home-subtitle"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.3, duration: 0.8 }}
@@ -40,34 +43,22 @@ export default function HomePage() {
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: 0.5, duration: 0.5 }}
             >
-                {cubeVariants.map((variant) => (
-                    <button
-                        key={variant.id}
-                        type="button"
-                        className="size-btn"
-                        disabled={!variant.enabled}
-                        style={{
-                            borderColor:
-                                selectedSize === variant.size
-                                    ? '#00b4db'
-                                    : 'rgba(255,255,255,0.2)',
-                            background:
-                                selectedSize === variant.size
-                                    ? 'rgba(0, 180, 219, 0.2)'
-                                    : 'rgba(255,255,255,0.1)',
-                            transform:
-                                selectedSize === variant.size ? 'translateY(-10px)' : 'none',
-                            boxShadow:
-                                selectedSize === variant.size
-                                    ? '0 10px 20px rgba(0, 180, 219, 0.4)'
-                                    : 'none',
-                        }}
-                        onClick={() => setSelectedSize(variant.size)}
-                    >
-                        {variant.label}
-                        <span>{variant.desc}</span>
-                    </button>
-                ))}
+                {cubeVariants.map((variant) => {
+                    const isSelected = selectedSize === variant.size;
+                    return (
+                        <button
+                            key={variant.id}
+                            type="button"
+                            className={`size-btn ${isSelected ? 'selected' : ''}`}
+                            disabled={!variant.enabled}
+                            aria-pressed={isSelected}
+                            onClick={() => setSelectedSize(variant.size)}
+                        >
+                            {variant.label}
+                            <span>{variant.desc}</span>
+                        </button>
+                    );
+                })}
             </motion.div>
 
             <motion.button
