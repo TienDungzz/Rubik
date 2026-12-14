@@ -1,0 +1,21 @@
+{
+  "nav": {
+    "back": "Quay lại"
+  },
+  "theme": {
+    "label": "Chọn giao diện",
+    "auto": "Tự động",
+    "light": "Sáng",
+    "dark": "Tối",
+    "systemTooltip": "Giao diện hệ thống (hiện tại: {{theme}})",
+    "modeTooltip": "Giao diện {{mode}}"
+  },
+  "language": {
+    "label": "Chọn ngôn ngữ",
+    "vi": "Tiếng Việt",
+    "en": "English"
+  },
+  "status": {
+    "loading": "Đang tải..."
+  }
+}

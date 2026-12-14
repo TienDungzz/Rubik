@@ -1,0 +1,9 @@
+{
+  "instruction": "Drag to rotate the cube. Use buttons or R, L, U, D keys (+ Shift for prime).",
+  "solved": {
+    "title": "Congratulations!",
+    "subtitle": "You have solved the cube!",
+    "playAgain": "Play Again",
+    "backHome": "Back"
+  }
+}

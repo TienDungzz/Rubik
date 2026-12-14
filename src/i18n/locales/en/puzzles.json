@@ -1,0 +1,19 @@
+{
+  "cube": {
+    "name": "Rubik's Cube",
+    "variants": {
+      "2": {
+        "label": "2x2",
+        "desc": "Easy"
+      },
+      "3": {
+        "label": "3x3",
+        "desc": "Classic"
+      },
+      "4": {
+        "label": "4x4",
+        "desc": "Coming soon"
+      }
+    }
+  }
+}
