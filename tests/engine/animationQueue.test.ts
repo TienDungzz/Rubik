@@ -49,7 +49,35 @@ describe('AnimationQueue', () => {
         ]);
     });
 
-    it('clears active and queued moves when clear() is called', () => {
+    it('records move history and undoes moves in LIFO order', () => {
+        const historyCounts: number[] = [];
+        const completedAngles: number[] = [];
+        const queue = new AnimationQueue<TestMove>({
+            speedRadPerSec: 100,
+            onHistoryChange: (count) => historyCounts.push(count),
+            onCompleteMove: (move) => completedAngles.push(move.angle),
+        });
+
+        queue.enqueue({ id: 'm1', angle: Math.PI / 2 });
+        queue.enqueue({ id: 'm2', angle: -Math.PI / 2 });
+        expect(queue.canUndo).toBe(true);
+        expect(queue.historyCount).toBe(2);
+
+        expect(queue.undo()).toBe(true);
+        expect(queue.historyCount).toBe(1);
+        expect(queue.undo()).toBe(true);
+        expect(queue.historyCount).toBe(0);
+        expect(queue.undo()).toBe(false);
+
+        while (queue.isBusy) {
+            queue.update(1);
+        }
+
+        expect(historyCounts).toEqual([1, 2, 1, 0]);
+        expect(completedAngles).toEqual([Math.PI / 2, -Math.PI / 2, Math.PI / 2, -Math.PI / 2]);
+    });
+
+    it('clears active, queued, and history moves when clear() is called', () => {
         const onCompleteMove = vi.fn();
         const queue = new AnimationQueue<TestMove>({ onCompleteMove });
 
@@ -59,6 +87,7 @@ describe('AnimationQueue', () => {
 
         expect(queue.isBusy).toBe(false);
         expect(queue.pendingCount).toBe(0);
+        expect(queue.historyCount).toBe(0);
         expect(queue.update(1)).toBe(false);
         expect(onCompleteMove).not.toHaveBeenCalled();
     });

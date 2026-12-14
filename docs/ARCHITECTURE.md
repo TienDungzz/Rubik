@@ -14,7 +14,9 @@
 - `src/i18n/index.ts`: Configures `i18next` with namespace-split JSON dictionaries (`common`, `home`, `play`, `puzzles`) for `vi` and `en`.
 - `src/engine/core/SceneManager.ts`: Owns `THREE.Scene`, `THREE.WebGLRenderer`, lights, starfield, floor shadow plane, runtime `applyTheme()`, and the single `requestAnimationFrame` loop.
 - `src/engine/core/CameraController.ts`: Wraps `TrackballControls` and isometric corner snapping.
-- `src/engine/core/AnimationQueue.ts`: Sequential, delta-time driven move queue supporting rapid inputs and clean cancellation.
+- `src/engine/core/RaycastController.ts`: Maps direct 3D pointer/touch drags on puzzle faces to slice twists while pausing camera orbit.
+- `src/engine/core/AnimationQueue.ts`: Sequential, delta-time driven move queue supporting rapid inputs, undo history, and clean cancellation.
 - `src/engine/puzzles/BasePuzzle.ts`: Shared interface/base class for twisty puzzles.
-- `src/engine/puzzles/CubePuzzle.ts`: `NxN` cube implementation (`buildPieces`, `getScrambleMoves`, `resolveViewMove`, `checkSolved`).
+- `src/engine/puzzles/CubePuzzle.ts`: `NxN` cube implementation (`2x2`–`5x5` with 6-face sticker uniformity win detection and drag-to-twist).
+- `src/engine/puzzles/MirrorCubePuzzle.ts`: `3x3` asymmetric bump cube variant using logical grid tracking.
 - `src/hooks/usePuzzleEngine.ts`: Bridges `SceneManager` lifecycle and callbacks (`onReady`, `onSolved`) to React components.
