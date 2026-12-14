@@ -3,6 +3,7 @@ import { CubePuzzle } from '../engine/puzzles/CubePuzzle';
 import { MirrorCubePuzzle } from '../engine/puzzles/MirrorCubePuzzle';
 import { PyraminxPuzzle } from '../engine/puzzles/PyraminxPuzzle';
 import { SkewbPuzzle } from '../engine/puzzles/SkewbPuzzle';
+import { MegaminxPuzzle } from '../engine/puzzles/MegaminxPuzzle';
 
 export type PuzzleCategory = 'classic' | 'shape' | 'polyhedral';
 
@@ -93,6 +94,20 @@ export const PUZZLE_REGISTRY: Record<string, PuzzleRegistryEntry> = {
         createPuzzle: (): CreatedPuzzle => ({
             puzzle: new SkewbPuzzle(),
             scrambleMovesCount: 15,
+        }),
+    },
+    megaminx: {
+        id: 'megaminx',
+        category: 'polyhedral',
+        nameKey: 'megaminx.name',
+        summaryKey: 'megaminx.summary',
+        variants: [
+            { id: '3', size: 3, labelKey: 'megaminx.variants.3.label', descKey: 'megaminx.variants.3.desc', enabled: true },
+        ],
+        defaultVariant: '3',
+        createPuzzle: (): CreatedPuzzle => ({
+            puzzle: new MegaminxPuzzle(),
+            scrambleMovesCount: 24,
         }),
     },
 };

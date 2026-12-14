@@ -50,5 +50,15 @@
         "desc": "Corner-turning"
       }
     }
+  },
+  "megaminx": {
+    "name": "Megaminx",
+    "summary": "12-face dodecahedron with 72° pentagonal turns",
+    "variants": {
+      "3": {
+        "label": "Dodecahedron",
+        "desc": "12 faces"
+      }
+    }
   }
 }
