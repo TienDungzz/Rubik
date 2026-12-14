@@ -3,7 +3,7 @@
 
   /* Raw light/dark palette tokens */
   --palette-bg-light: #eef2f7;
-  --palette-bg-dark: #050505;
+  --palette-bg-dark: #0c0b0e;
 
   --palette-overlay-light: linear-gradient(135deg, rgba(241, 245, 249, 0.96) 0%, rgba(226, 232, 240, 0.96) 100%);
   --palette-overlay-dark: linear-gradient(135deg, rgba(10, 10, 10, 0.92) 0%, rgba(30, 30, 30, 0.92) 100%);
@@ -59,13 +59,19 @@
   --border-subtle: light-dark(var(--palette-border-light), var(--palette-border-dark));
   --accent-color: light-dark(var(--palette-accent-light), var(--palette-accent-dark));
   --accent-surface: light-dark(var(--palette-accent-surface-light), var(--palette-accent-surface-dark));
-  --gold-accent: light-dark(#b45309, #fbbf24);
-  --gold-surface: light-dark(rgba(217, 119, 6, 0.14), rgba(251, 191, 36, 0.16));
-  --gold-border: light-dark(rgba(180, 83, 9, 0.45), rgba(251, 191, 36, 0.55));
-  --gold-gradient: linear-gradient(135deg, #f59e0b 0%, #fbbf24 50%, #d97706 100%);
+  --gold-accent: light-dark(#b45309, #fcd34d);
+  --gold-surface: light-dark(rgba(217, 119, 6, 0.14), rgba(251, 191, 36, 0.14));
+  --gold-border: light-dark(rgba(180, 83, 9, 0.55), rgba(252, 211, 77, 0.72));
+  --gold-pill-gradient: linear-gradient(180deg, #ffe299 0%, #f4b94a 58%, #d68924 100%);
+  --gold-cta-gradient: linear-gradient(90deg, #f1c670 0%, #df9236 100%);
+  --selector-card-bg: light-dark(rgba(255, 255, 255, 0.88), rgba(24, 23, 28, 0.74));
+  --selector-left-bg: light-dark(
+    radial-gradient(circle at 50% 65%, rgba(251, 191, 36, 0.18), rgba(226, 232, 240, 0.55) 75%),
+    radial-gradient(circle at 50% 65%, rgba(251, 191, 36, 0.15), rgba(14, 13, 17, 0.78) 72%)
+  );
   --hero-scrim: light-dark(
-    linear-gradient(90deg, rgba(238, 242, 247, 0.92) 0%, rgba(238, 242, 247, 0.72) 52%, rgba(238, 242, 247, 0.25) 100%),
-    radial-gradient(ellipse at 35% 48%, rgba(5, 7, 14, 0.58) 0%, rgba(5, 7, 14, 0.22) 65%, rgba(5, 7, 14, 0.45) 100%)
+    linear-gradient(90deg, rgba(238, 242, 247, 0.88) 0%, rgba(238, 242, 247, 0.62) 48%, rgba(238, 242, 247, 0.16) 100%),
+    radial-gradient(ellipse at 36% 48%, rgba(12, 11, 14, 0.42) 0%, rgba(12, 11, 14, 0.12) 60%, rgba(12, 11, 14, 0.7) 100%)
   );
   --shadow-color: light-dark(var(--palette-shadow-light), var(--palette-shadow-dark));
   --title-gradient: light-dark(

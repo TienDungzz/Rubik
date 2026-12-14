@@ -50,6 +50,13 @@ export class SceneManager {
     private hemiLight!: THREE.HemisphereLight;
     private spotLight!: THREE.SpotLight;
     private floorPlane!: THREE.Mesh<THREE.PlaneGeometry, THREE.ShadowMaterial>;
+    private pedestalGroup: THREE.Group | null = null;
+    private pedestalBaseMat: THREE.MeshStandardMaterial | null = null;
+    private pedestalTopMat: THREE.MeshStandardMaterial | null = null;
+    private pedestalRingMat: THREE.MeshBasicMaterial | null = null;
+    private pedestalBeamMat: THREE.MeshBasicMaterial | null = null;
+    private pedestalLight: THREE.PointLight | null = null;
+    private previewBaseY = 0;
     private readonly handleResize: () => void;
 
     constructor(
@@ -187,6 +194,76 @@ export class SceneManager {
         this.floorPlane.rotation.x = -Math.PI / 2;
         this.floorPlane.receiveShadow = true;
         this.scene.add(this.floorPlane);
+
+        if (this.previewMode) {
+            this.initPreviewPedestal();
+        }
+    }
+
+    private initPreviewPedestal(): void {
+        const group = new THREE.Group();
+
+        const baseGeo = new THREE.CylinderGeometry(1.92, 2.15, 0.22, 64);
+        this.pedestalBaseMat = new THREE.MeshStandardMaterial({
+            color: 0x262933,
+            metalness: 0.78,
+            roughness: 0.28,
+        });
+        const baseMesh = new THREE.Mesh(baseGeo, this.pedestalBaseMat);
+        group.add(baseMesh);
+
+        const topGeo = new THREE.CylinderGeometry(1.52, 1.62, 0.1, 64);
+        this.pedestalTopMat = new THREE.MeshStandardMaterial({
+            color: 0xfff7dc,
+            emissive: 0xfbbf24,
+            emissiveIntensity: 0.85,
+            roughness: 0.25,
+            metalness: 0.1,
+        });
+        const topMesh = new THREE.Mesh(topGeo, this.pedestalTopMat);
+        topMesh.position.y = 0.11;
+        group.add(topMesh);
+
+        const ringGeo = new THREE.TorusGeometry(1.74, 0.038, 16, 64);
+        this.pedestalRingMat = new THREE.MeshBasicMaterial({ color: 0xffe49e });
+        const ringMesh = new THREE.Mesh(ringGeo, this.pedestalRingMat);
+        ringMesh.rotation.x = Math.PI / 2;
+        ringMesh.position.y = 0.12;
+        group.add(ringMesh);
+
+        // Soft vertical-fade golden volumetric light cone
+        const beamCanvas = document.createElement('canvas');
+        beamCanvas.width = 4;
+        beamCanvas.height = 128;
+        const bctx = beamCanvas.getContext('2d');
+        if (bctx) {
+            const grad = bctx.createLinearGradient(0, 128, 0, 0);
+            grad.addColorStop(0, 'rgba(255, 232, 163, 0.42)');
+            grad.addColorStop(0.45, 'rgba(251, 191, 36, 0.14)');
+            grad.addColorStop(1, 'rgba(251, 191, 36, 0)');
+            bctx.fillStyle = grad;
+            bctx.fillRect(0, 0, 4, 128);
+        }
+        const beamTexture = new THREE.CanvasTexture(beamCanvas);
+        const beamGeo = new THREE.CylinderGeometry(2.15, 1.54, 2.5, 48, 1, true);
+        this.pedestalBeamMat = new THREE.MeshBasicMaterial({
+            map: beamTexture,
+            transparent: true,
+            depthWrite: false,
+            side: THREE.DoubleSide,
+            blending: THREE.AdditiveBlending,
+            opacity: 0.85,
+        });
+        const beamMesh = new THREE.Mesh(beamGeo, this.pedestalBeamMat);
+        beamMesh.position.y = 1.38;
+        group.add(beamMesh);
+
+        this.pedestalLight = new THREE.PointLight(0xfbbf24, 3.2, 8);
+        this.pedestalLight.position.set(0, 0.45, 0);
+        group.add(this.pedestalLight);
+
+        this.pedestalGroup = group;
+        this.scene.add(group);
     }
 
     applyTheme(resolvedTheme: ResolvedTheme): void {
@@ -222,6 +299,17 @@ export class SceneManager {
 
         this.floorPlane.material.opacity = cfg.floorShadowOpacity;
 
+        if (this.pedestalBaseMat && this.pedestalTopMat && this.pedestalBeamMat && this.pedestalRingMat) {
+            const isLight = resolvedTheme === 'light';
+            this.pedestalBaseMat.color.setHex(isLight ? 0x64748b : 0x262933);
+            this.pedestalTopMat.emissiveIntensity = isLight ? 0.55 : 0.85;
+            this.pedestalRingMat.color.setHex(isLight ? 0xf59e0b : 0xffe49e);
+            this.pedestalBeamMat.blending = isLight
+                ? THREE.NormalBlending
+                : THREE.AdditiveBlending;
+            this.pedestalBeamMat.opacity = isLight ? 0.45 : 0.85;
+        }
+
         this.puzzle?.applyTheme(cfg);
     }
 
@@ -245,9 +333,23 @@ export class SceneManager {
         this.scene.add(puzzle.group);
 
         const dist = puzzle.getRecommendedCameraDistance();
-        const initialPosDir = new THREE.Vector3(0.35, 0.35, 1.0).normalize();
-        this.camera.position.copy(initialPosDir.multiplyScalar(dist));
-        this.camera.lookAt(puzzle.group.position);
+        const initialPosDir = this.previewMode
+            ? new THREE.Vector3(0.55, 0.36, 0.92).normalize()
+            : new THREE.Vector3(0.35, 0.35, 1.0).normalize();
+        this.camera.position.copy(initialPosDir.multiplyScalar(this.previewMode ? dist * 1.12 : dist));
+
+        if (this.previewMode && this.pedestalGroup) {
+            const box = new THREE.Box3().setFromObject(puzzle.group);
+            const radius = box.getSize(new THREE.Vector3()).length() * 0.5;
+            const scale = Math.max(0.82, Math.min(1.55, radius / 2.35));
+            this.pedestalGroup.scale.setScalar(scale);
+            this.previewBaseY = 0.42;
+            puzzle.group.position.y = this.previewBaseY;
+            this.pedestalGroup.position.y = box.min.y + this.previewBaseY - 0.72;
+            this.camera.lookAt(0, -0.15, 0);
+        } else {
+            this.camera.lookAt(puzzle.group.position);
+        }
 
         this.floorPlane.position.y = puzzle.getFloorOffsetY();
         this.floorPlane.visible = !this.previewMode;
@@ -314,8 +416,9 @@ export class SceneManager {
                 this.starMesh.rotation.y = elapsed * 0.02;
             }
             if (this.autoRotate && this.puzzle && !this.cameraController.isUserDragging) {
-                this.puzzle.group.rotation.y += delta * 0.5;
-                this.puzzle.group.rotation.x = Math.sin(elapsed * 0.7) * 0.22;
+                this.puzzle.group.rotation.y += delta * 0.45;
+                this.puzzle.group.rotation.x = Math.sin(elapsed * 0.65) * 0.16;
+                this.puzzle.group.position.y = this.previewBaseY + Math.sin(elapsed * 1.4) * 0.1;
             }
             this.animationQueue.update(delta);
             this.cameraController.update();
@@ -340,6 +443,21 @@ export class SceneManager {
             this.scene.remove(this.puzzle.group);
             this.puzzle.dispose();
             this.puzzle = null;
+        }
+
+        if (this.pedestalGroup) {
+            this.pedestalGroup.traverse((obj) => {
+                if (obj instanceof THREE.Mesh) {
+                    obj.geometry.dispose();
+                }
+            });
+            this.pedestalBeamMat?.map?.dispose();
+            this.pedestalBaseMat?.dispose();
+            this.pedestalTopMat?.dispose();
+            this.pedestalRingMat?.dispose();
+            this.pedestalBeamMat?.dispose();
+            this.scene.remove(this.pedestalGroup);
+            this.pedestalGroup = null;
         }
 
         this.starMesh.geometry.dispose();
