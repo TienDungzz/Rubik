@@ -1,16 +1,17 @@
+import { useTranslation } from 'react-i18next';
 import type { ThemePreference } from '../../config/themes';
 import { useTheme } from '../../hooks/useTheme';
 
 interface ThemeOption {
     value: ThemePreference;
-    label: string;
+    labelKey: 'theme.auto' | 'theme.light' | 'theme.dark';
     icon: JSX.Element;
 }
 
 const THEME_OPTIONS: readonly ThemeOption[] = [
     {
         value: 'system',
-        label: 'Auto',
+        labelKey: 'theme.auto',
         icon: (
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <rect x="2" y="3" width="20" height="14" rx="2" />
@@ -21,7 +22,7 @@ const THEME_OPTIONS: readonly ThemeOption[] = [
     },
     {
         value: 'light',
-        label: 'Light',
+        labelKey: 'theme.light',
         icon: (
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <circle cx="12" cy="12" r="4" />
@@ -38,7 +39,7 @@ const THEME_OPTIONS: readonly ThemeOption[] = [
     },
     {
         value: 'dark',
-        label: 'Dark',
+        labelKey: 'theme.dark',
         icon: (
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
@@ -48,16 +49,20 @@ const THEME_OPTIONS: readonly ThemeOption[] = [
 ];
 
 export default function ThemeToggle() {
+    const { t } = useTranslation('common');
     const { preference, resolvedTheme, setPreference } = useTheme();
 
+    const resolvedLabel = t(`theme.${resolvedTheme}`);
+
     return (
-        <div className="theme-toggle" role="group" aria-label="Theme selector">
+        <div className="theme-toggle" role="group" aria-label={t('theme.label')}>
             {THEME_OPTIONS.map((option) => {
                 const isSelected = preference === option.value;
+                const label = t(option.labelKey);
                 const ariaLabel =
                     option.value === 'system'
-                        ? `System theme (currently ${resolvedTheme})`
-                        : `${option.label} theme`;
+                        ? t('theme.systemTooltip', { theme: resolvedLabel })
+                        : t('theme.modeTooltip', { mode: label });
 
                 return (
                     <button
@@ -70,7 +75,7 @@ export default function ThemeToggle() {
                         onClick={() => setPreference(option.value)}
                     >
                         {option.icon}
-                        <span className="theme-toggle__label">{option.label}</span>
+                        <span className="theme-toggle__label">{label}</span>
                     </button>
                 );
             })}

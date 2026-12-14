@@ -1,0 +1,21 @@
+{
+  "nav": {
+    "back": "Back"
+  },
+  "theme": {
+    "label": "Theme selector",
+    "auto": "Auto",
+    "light": "Light",
+    "dark": "Dark",
+    "systemTooltip": "System theme (currently {{theme}})",
+    "modeTooltip": "{{mode}} theme"
+  },
+  "language": {
+    "label": "Language selector",
+    "vi": "Tiếng Việt",
+    "en": "English"
+  },
+  "status": {
+    "loading": "Loading..."
+  }
+}

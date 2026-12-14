@@ -8,7 +8,11 @@
 
 ## Module Map
 
-- `src/engine/core/SceneManager.ts`: Owns `THREE.Scene`, `THREE.WebGLRenderer`, lights, starfield, floor shadow plane, and the single `requestAnimationFrame` loop.
+- `src/app/Providers.tsx`: Composes `I18nextProvider` and `ThemeContext` (persisting theme preference, syncing `prefers-color-scheme`, `<meta name="color-scheme">`, and `<html lang>`).
+- `src/config/themes.ts`: Defines Light/Dark 3D scene lighting, fog, starfield, and sticker palettes (`SCENE_THEMES`).
+- `src/config/puzzleRegistry.ts`: Registers puzzle metadata (`nameKey`, `variants`), default variants, and puzzle factories.
+- `src/i18n/index.ts`: Configures `i18next` with namespace-split JSON dictionaries (`common`, `home`, `play`, `puzzles`) for `vi` and `en`.
+- `src/engine/core/SceneManager.ts`: Owns `THREE.Scene`, `THREE.WebGLRenderer`, lights, starfield, floor shadow plane, runtime `applyTheme()`, and the single `requestAnimationFrame` loop.
 - `src/engine/core/CameraController.ts`: Wraps `TrackballControls` and isometric corner snapping.
 - `src/engine/core/AnimationQueue.ts`: Sequential, delta-time driven move queue supporting rapid inputs and clean cancellation.
 - `src/engine/puzzles/BasePuzzle.ts`: Shared interface/base class for twisty puzzles.

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import TopBar from '../../components/layout/TopBar';
 import { PUZZLE_REGISTRY } from '../../config/puzzleRegistry';
@@ -7,6 +8,7 @@ import { PUZZLE_REGISTRY } from '../../config/puzzleRegistry';
 export default function HomePage() {
     const [selectedSize, setSelectedSize] = useState<number | null>(null);
     const navigate = useNavigate();
+    const { t } = useTranslation(['home', 'puzzles']);
     const cubeVariants = PUZZLE_REGISTRY.cube.variants;
 
     const handleStart = () => {
@@ -25,7 +27,7 @@ export default function HomePage() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8 }}
             >
-                Rubik&apos;s Cube
+                {t('home:title')}
             </motion.h1>
 
             <motion.p
@@ -34,7 +36,7 @@ export default function HomePage() {
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.3, duration: 0.8 }}
             >
-                Select your challenge
+                {t('home:subtitle')}
             </motion.p>
 
             <motion.div
@@ -54,8 +56,8 @@ export default function HomePage() {
                             aria-pressed={isSelected}
                             onClick={() => setSelectedSize(variant.size)}
                         >
-                            {variant.label}
-                            <span>{variant.desc}</span>
+                            {t(`puzzles:${variant.labelKey}`)}
+                            <span>{t(`puzzles:${variant.descKey}`)}</span>
                         </button>
                     );
                 })}
@@ -70,7 +72,7 @@ export default function HomePage() {
                 whileHover={selectedSize ? { scale: 1.05 } : {}}
                 whileTap={selectedSize ? { scale: 0.95 } : {}}
             >
-                Decrypt Memories
+                {t('home:startButton')}
             </motion.button>
         </div>
     );

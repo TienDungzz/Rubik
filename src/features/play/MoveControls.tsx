@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import type { ViewMoveType } from '../../engine/types';
 
 interface ControlButton {
@@ -22,9 +23,11 @@ export interface MoveControlsProps {
 }
 
 export default function MoveControls({ onMove }: MoveControlsProps) {
+    const { t } = useTranslation('play');
+
     return (
         <div id="ui-container">
-            <div className="instruction">Drag to rotate the cube. Use buttons or R,L,U,D keys.</div>
+            <div className="instruction">{t('instruction')}</div>
             <div id="controls">
                 {CONTROL_BUTTONS.map((btn) => (
                     <button

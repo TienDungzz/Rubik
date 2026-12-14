@@ -1,0 +1,19 @@
+{
+  "cube": {
+    "name": "Khối Lập Phương",
+    "variants": {
+      "2": {
+        "label": "2x2",
+        "desc": "Dễ"
+      },
+      "3": {
+        "label": "3x3",
+        "desc": "Cổ điển"
+      },
+      "4": {
+        "label": "4x4",
+        "desc": "Sắp ra mắt"
+      }
+    }
+  }
+}
