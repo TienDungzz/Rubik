@@ -1,0 +1,16 @@
+# Architecture Overview
+
+## Design Principles
+
+1. **Decoupled 3D Engine (`src/engine/`)**: All Three.js scene management, camera controls, animation queuing, and puzzle math live in pure JS modules with zero React imports. This enables deterministic unit testing without WebGL and clean resource disposal under `React.StrictMode`.
+2. **Feature-Based UI (`src/features/`)**: React pages and UI components are organized by domain (`home`, `play`) and communicate with the 3D engine through `usePuzzleEngine`.
+3. **Config-Driven Puzzles (`src/config/puzzleRegistry.ts`)**: Puzzle metadata, default sizes, and factories are registered centrally so new twisty puzzles can be added without modifying routing or core loop code.
+
+## Module Map
+
+- `src/engine/core/SceneManager.ts`: Owns `THREE.Scene`, `THREE.WebGLRenderer`, lights, starfield, floor shadow plane, and the single `requestAnimationFrame` loop.
+- `src/engine/core/CameraController.ts`: Wraps `TrackballControls` and isometric corner snapping.
+- `src/engine/core/AnimationQueue.ts`: Sequential, delta-time driven move queue supporting rapid inputs and clean cancellation.
+- `src/engine/puzzles/BasePuzzle.ts`: Shared interface/base class for twisty puzzles.
+- `src/engine/puzzles/CubePuzzle.ts`: `NxN` cube implementation (`buildPieces`, `getScrambleMoves`, `resolveViewMove`, `checkSolved`).
+- `src/hooks/usePuzzleEngine.ts`: Bridges `SceneManager` lifecycle and callbacks (`onReady`, `onSolved`) to React components.

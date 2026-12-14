@@ -1,0 +1,57 @@
+import { useEffect, useRef } from 'react';
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import { KEYBOARD_MOVE_MAP } from '../../config/constants';
+import { usePuzzleEngine } from '../../hooks/usePuzzleEngine';
+import MoveControls from './MoveControls';
+import SolvedModal from './SolvedModal';
+
+interface PlayLocationState {
+    size?: number;
+}
+
+export default function PlayPage() {
+    const mountRef = useRef<HTMLDivElement | null>(null);
+    const location = useLocation();
+    const navigate = useNavigate();
+    const [searchParams] = useSearchParams();
+
+    const state = location.state as PlayLocationState | null;
+    const puzzleId = searchParams.get('puzzle') || 'cube';
+    const variantId = searchParams.get('size') || String(state?.size || 3);
+
+    const { isLoading, isSolved, triggerViewMove, resetAndScramble } = usePuzzleEngine(
+        mountRef,
+        puzzleId,
+        variantId
+    );
+
+    useEffect(() => {
+        const handleKeyDown = (e: KeyboardEvent) => {
+            const moveType = KEYBOARD_MOVE_MAP[e.key.toLowerCase()];
+            if (moveType) {
+                triggerViewMove(moveType, e.shiftKey);
+            }
+        };
+
+        window.addEventListener('keydown', handleKeyDown);
+        return () => window.removeEventListener('keydown', handleKeyDown);
+    }, [triggerViewMove]);
+
+    return (
+        <div style={{ width: '100%', height: '100%', overflow: 'hidden', position: 'relative' }}>
+            <div ref={mountRef} style={{ width: '100%', height: '100%', display: 'block' }} />
+
+            <button type="button" className="back-btn" onClick={() => navigate('/')}>
+                &larr; Back
+            </button>
+
+            {isLoading && <div id="loading">Loading...</div>}
+
+            {!isLoading && !isSolved && <MoveControls onMove={triggerViewMove} />}
+
+            {isSolved && (
+                <SolvedModal onPlayAgain={resetAndScramble} onBack={() => navigate('/')} />
+            )}
+        </div>
+    );
+}

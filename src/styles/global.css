@@ -83,14 +83,19 @@ body {
   opacity: 0.7;
 }
 
-.size-btn:hover {
+.size-btn:hover:not(:disabled) {
   background: rgba(255, 255, 255, 0.2);
   transform: translateY(-5px);
   box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
   border-color: rgba(255, 255, 255, 0.5);
 }
 
-.size-btn:active {
+.size-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.size-btn:active:not(:disabled) {
   transform: translateY(0);
 }
 
@@ -220,6 +225,56 @@ body {
 
 .back-btn:hover {
   background: rgba(255, 255, 255, 0.2);
+}
+
+.solved-modal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: rgba(0, 0, 0, 0.85);
+  padding: 40px;
+  border-radius: 20px;
+  text-align: center;
+  color: white;
+  z-index: 10;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.solved-modal__title {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.solved-modal__subtitle {
+  font-size: 1.2rem;
+  margin-bottom: 30px;
+  opacity: 0.8;
+}
+
+.solved-modal__actions {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+}
+
+.solved-modal__btn {
+  padding: 12px 24px;
+  cursor: pointer;
+  border-radius: 8px;
+  border: none;
+  color: white;
+  font-size: 1rem;
+  font-weight: bold;
+}
+
+.solved-modal__btn--primary {
+  background-color: #4caf50;
+}
+
+.solved-modal__btn--secondary {
+  background-color: #555;
 }
 
 /* Responsive Styles for Mobile */

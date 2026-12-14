@@ -1,0 +1,36 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+## [0.2.0] - 2026-12-14
+
+### Added
+- Migrated entire codebase and Vitest test suite to strict **TypeScript** (`tsconfig.json`, `tsconfig.app.json`, `tsconfig.node.json`, `@types/three`, `typescript-eslint`) with `npm run typecheck`.
+- Restructured source tree into modular `app/`, `components/`, `config/`, `engine/`, `features/`, `hooks/`, and `styles/` directories.
+- Pure Three.js engine modules decoupled from React: `SceneManager`, `CameraController`, `AnimationQueue`, `BasePuzzle`, and `CubePuzzle`.
+- `puzzleRegistry` config and `usePuzzleEngine` hook for lifecycle-safe 3D canvas integration (`React.StrictMode` compatible).
+- `Vitest` test suite covering `AnimationQueue` and `CubePuzzle` logic.
+- Project documentation: `README.md`, `CHANGELOG.md`, and `docs/ARCHITECTURE.md`.
+- URL query parameter routing (`/play?puzzle=cube&size=3`) so browser refreshes preserve the selected puzzle.
+
+### Changed
+- Replaced `window.rotateLayer` / `window.triggerRotation` globals with `SceneManager` methods and queued animations.
+- Replaced `window.location.reload()` on "Play Again" with in-place `resetAndScramble()`.
+- Switched layer rotation animation from fixed per-frame steps to delta-time based animation inside `AnimationQueue`.
+
+### Fixed
+- Removed leftover single-move test scramble call after full scramble.
+- Updated Three.js color space setup from deprecated `THREE.sRGBEncoding` to `THREE.SRGBColorSpace`.
+- Added full cleanup for Three.js geometries, materials, `TrackballControls`, and DOM event listeners on unmount.
+
+## [0.1.0] - 2026-12-14
+
+### Added
+- Initial React + Vite + Three.js Rubik's Cube prototype with `2x2` and `3x3` cube support.
+- Home page size selector (`2x2`, `3x3`, `4x4` placeholder) using `framer-motion`.
+- 3D play scene with `TrackballControls`, starfield backdrop, isometric camera snapping, keyboard (`R`, `L`, `U`, `D` + `Shift`) and on-screen button controls.
