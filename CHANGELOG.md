@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-21
+
+### Added
+- `PuzzleIcon` component providing geometric vector glyphs for all 5 puzzle families (`Cube`, `Mirror`, `Pyraminx`, `Skewb`, `Megaminx`) across `HomePage` and `PlayPage`.
+- Top-layer native `<dialog>` helper (`src/utils/dialog.ts`) with `@starting-style`, `transition-behavior: allow-discrete`, `overlay`, smooth exit fallback, and coordinate-based `closedby="any"` light-dismiss fallback.
+- Active puzzle & variant header badge, ambient studio vignette, 3D rotating cube loading overlay, and `Ctrl+Z` / `Cmd+Z` undo keyboard shortcut on `PlayPage`.
+- Collapsible dual-turn `MoveControls` dock grouping CW/CCW pairs (`U / U'`, `D / D'`, etc.) with directional cues and keypad show/hide toggle.
+- 3-column puzzle specifications strip (pieces, turn angle, difficulty/profile) in the `HomePage` 3D Puzzle Studio.
+
+### Changed
+- Unified design language (`Plus Jakarta Sans` & `JetBrains Mono`, warm champagne-gold accent system, pearl-ivory Light Mode & obsidian Dark Mode palettes) across `HomePage`, `PlayPage`, `TopBar`, `GameHud`, `MoveControls`, `SettingsModal`, and `SolvedModal`.
+- Upgraded `TopBar` to a responsive 3-slot grid aligning `Back`, active puzzle pill, centered `GameHud`, and `Settings` on one horizontal bar on desktop and cleanly stacking on mobile.
+- Converted `SettingsModal` and `SolvedModal` to native modal `<dialog>` elements (`showModal()`), eliminating scroll-offset clipping bugs and blocking background keyboard moves while open.
+
+### Fixed
+- Rebuilt `src/assets/rubik-3d-wordmark.png` from raw 3D render via connected-component segmentation so all dark 3D extruded letter walls remain 100% opaque without holes or jagged corner flare artifacts.
+- Replaced invalid `light-dark(radial-gradient(...))` CSS declarations with standards-compliant `light-dark(<color>, <color>)` stops inside gradients and framed Light Mode's dark-studio hero theater cleanly without washed-out grey overlays.
+- Centered the `(puzzle + pedestal)` 3D ensemble around the origin in `SceneManager` (`previewMode`) so every puzzle size (`2x2`–`5x5` and polyhedra) orbits and frames cleanly above the golden pedestal.
+
 ## [1.2.1] - 2026-12-14
 
 ### Changed
