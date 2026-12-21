@@ -1,5 +1,12 @@
 {
   "instruction": "Kéo trực tiếp lên mặt khối để xoay tầng, kéo nền để xoay camera, hoặc dùng nút / phím R, L, U, D, F, B.",
+  "dock": {
+    "hint": "Kéo mặt khối để xoay tầng · Kéo nền xoay góc nhìn",
+    "keysHint": "Phím R L U D F B",
+    "hideKeypad": "Thu gọn phím",
+    "showKeypad": "Mở bàn phím xoay",
+    "groupLabel": "Cụm nút xoay tầng Rubik"
+  },
   "hud": {
     "label": "Thông số trò chơi",
     "time": "Thời gian",
@@ -21,8 +28,9 @@
     }
   },
   "solved": {
+    "badge": "Hoàn thành xuất sắc",
     "title": "Chúc mừng!",
-    "subtitle": "Bạn đã giải xong khối Rubik!",
+    "subtitle": "Bạn đã chinh phục trọn vẹn khối Rubik!",
     "playAgain": "Chơi lại",
     "backHome": "Về trang chủ"
   }

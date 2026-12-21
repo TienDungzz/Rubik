@@ -1,8 +1,11 @@
 {
   "title": "Rubik 3D",
+  "eyebrow": "5 Iconic Puzzles · Real-Time 3D Engine",
   "subtitle": "Master iconic 3D twisty puzzles in real-time luxury.",
   "playNow": "Play Now",
+  "studioEyebrow": "3D Puzzle Studio",
   "preview": {
+    "liveBadge": "3D Live Stage",
     "specs": "{{pieces}} pieces · {{angle}}° turns",
     "dragHint": "Drag to spin 3D",
     "aria": "Interactive 3D Rubik preview"
@@ -10,6 +13,12 @@
   "picker": {
     "typeLabel": "Puzzle Type",
     "variantLabel": "Size / Variant"
+  },
+  "specs": {
+    "aria": "Puzzle specifications",
+    "pieces": "Pieces",
+    "angle": "Turn Angle",
+    "style": "Profile"
   },
   "startButton": "Start Solving"
 }

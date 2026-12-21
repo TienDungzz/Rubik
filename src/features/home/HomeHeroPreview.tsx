@@ -7,16 +7,9 @@ import { useTheme } from '../../hooks/useTheme';
 export interface HomeHeroPreviewProps {
     puzzleId: string;
     variantId: string;
-    pieceCount: number;
-    turnAngleDeg: number;
 }
 
-export default function HomeHeroPreview({
-    puzzleId,
-    variantId,
-    pieceCount,
-    turnAngleDeg,
-}: HomeHeroPreviewProps) {
+export default function HomeHeroPreview({ puzzleId, variantId }: HomeHeroPreviewProps) {
     const containerRef = useRef<HTMLDivElement | null>(null);
     const managerRef = useRef<SceneManager | null>(null);
     const { resolvedTheme } = useTheme();
@@ -64,14 +57,34 @@ export default function HomeHeroPreview({
 
     return (
         <div className="preview-stage">
+            <div className="preview-stage__badge">
+                <span className="preview-stage__dot" aria-hidden="true" />
+                <span>{t('preview.liveBadge')}</span>
+            </div>
+
             <div
                 ref={containerRef}
                 className="preview-stage__canvas"
                 aria-label={t('preview.aria')}
             />
-            <div className="preview-stage__meta">
-                <span>{t('preview.specs', { pieces: pieceCount, angle: turnAngleDeg })}</span>
-                <span>·</span>
+
+            <div className="preview-stage__hint">
+                <svg
+                    width="13"
+                    height="13"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                >
+                    <path d="M21 12a9 9 0 0 1-15 6.7L3 16" />
+                    <path d="M3 21v-5h5" />
+                    <path d="M3 12a9 9 0 0 1 15-6.7L21 8" />
+                    <path d="M21 3v5h-5" />
+                </svg>
                 <span>{t('preview.dragHint')}</span>
             </div>
         </div>
