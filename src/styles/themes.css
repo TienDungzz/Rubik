@@ -1,84 +1,120 @@
 :root {
   color-scheme: light dark;
 
-  /* Raw light/dark palette tokens */
-  --palette-bg-light: #eef2f7;
-  --palette-bg-dark: #0c0b0e;
+  /* Core studio canvas & layered glass palette */
+  --palette-bg-light: #f4f2ec;
+  --palette-bg-dark: #09090d;
 
-  --palette-overlay-light: linear-gradient(135deg, rgba(241, 245, 249, 0.96) 0%, rgba(226, 232, 240, 0.96) 100%);
-  --palette-overlay-dark: linear-gradient(135deg, rgba(10, 10, 10, 0.92) 0%, rgba(30, 30, 30, 0.92) 100%);
+  --palette-bg-subtle-light: #ebe8df;
+  --palette-bg-subtle-dark: #111117;
 
-  --palette-text-light: #0f172a;
+  --palette-text-light: #161821;
   --palette-text-dark: #f8fafc;
 
-  --palette-text-muted-light: #475569;
-  --palette-text-muted-dark: rgba(255, 255, 255, 0.72);
+  --palette-text-secondary-light: #3d4352;
+  --palette-text-secondary-dark: #d1d7e2;
 
-  --palette-surface-light: rgba(255, 255, 255, 0.78);
-  --palette-surface-dark: rgba(255, 255, 255, 0.1);
+  --palette-text-muted-light: #646c7d;
+  --palette-text-muted-dark: rgba(226, 232, 240, 0.64);
 
-  --palette-surface-hover-light: rgba(255, 255, 255, 0.96);
-  --palette-surface-hover-dark: rgba(255, 255, 255, 0.2);
+  --palette-surface-light: rgba(255, 255, 255, 0.82);
+  --palette-surface-dark: rgba(20, 20, 27, 0.72);
 
-  --palette-control-light: rgba(255, 255, 255, 0.85);
-  --palette-control-dark: rgba(255, 255, 255, 0.15);
+  --palette-surface-strong-light: rgba(255, 255, 255, 0.94);
+  --palette-surface-strong-dark: rgba(16, 16, 23, 0.88);
 
-  --palette-control-active-light: rgba(203, 213, 225, 0.95);
-  --palette-control-active-dark: rgba(255, 255, 255, 0.4);
+  --palette-surface-hover-light: rgba(255, 255, 255, 0.98);
+  --palette-surface-hover-dark: rgba(34, 34, 45, 0.86);
 
-  --palette-border-light: rgba(15, 23, 42, 0.16);
-  --palette-border-dark: rgba(255, 255, 255, 0.24);
+  --palette-control-light: rgba(22, 24, 33, 0.045);
+  --palette-control-dark: rgba(255, 255, 255, 0.065);
 
-  --palette-modal-light: rgba(255, 255, 255, 0.94);
-  --palette-modal-dark: rgba(12, 12, 16, 0.88);
+  --palette-control-hover-light: rgba(22, 24, 33, 0.085);
+  --palette-control-hover-dark: rgba(255, 255, 255, 0.125);
 
-  --palette-accent-light: #0284c7;
-  --palette-accent-dark: #00b4db;
+  --palette-control-active-light: rgba(180, 114, 17, 0.18);
+  --palette-control-active-dark: rgba(246, 201, 107, 0.24);
 
-  --palette-accent-surface-light: rgba(2, 132, 199, 0.14);
-  --palette-accent-surface-dark: rgba(0, 180, 219, 0.2);
+  --palette-border-light: rgba(22, 24, 33, 0.1);
+  --palette-border-dark: rgba(255, 255, 255, 0.11);
 
-  --palette-shadow-light: rgba(15, 23, 42, 0.14);
-  --palette-shadow-dark: rgba(0, 0, 0, 0.55);
+  --palette-border-strong-light: rgba(22, 24, 33, 0.18);
+  --palette-border-strong-dark: rgba(255, 255, 255, 0.2);
 
-  --palette-instruction-shadow-light: none;
-  --palette-instruction-shadow-dark: 1px 1px 2px rgba(0, 0, 0, 0.8);
+  --palette-modal-light: rgba(253, 252, 249, 0.96);
+  --palette-modal-dark: rgba(16, 16, 23, 0.94);
+
+  --palette-shadow-light: rgba(22, 24, 33, 0.1);
+  --palette-shadow-dark: rgba(0, 0, 0, 0.56);
+
+  --palette-shadow-elevated-light: rgba(22, 24, 33, 0.16);
+  --palette-shadow-elevated-dark: rgba(0, 0, 0, 0.72);
 
   /* Resolved semantic tokens via light-dark() */
   --bg-canvas: light-dark(var(--palette-bg-light), var(--palette-bg-dark));
-  --bg-overlay: light-dark(var(--palette-overlay-light), var(--palette-overlay-dark));
+  --bg-subtle: light-dark(var(--palette-bg-subtle-light), var(--palette-bg-subtle-dark));
   --bg-surface: light-dark(var(--palette-surface-light), var(--palette-surface-dark));
-  --bg-surface-hover: light-dark(var(--palette-surface-hover-light), var(--palette-surface-hover-dark));
+  --bg-surface-strong: light-dark(
+    var(--palette-surface-strong-light),
+    var(--palette-surface-strong-dark)
+  );
+  --bg-surface-hover: light-dark(
+    var(--palette-surface-hover-light),
+    var(--palette-surface-hover-dark)
+  );
   --bg-control: light-dark(var(--palette-control-light), var(--palette-control-dark));
-  --bg-control-active: light-dark(var(--palette-control-active-light), var(--palette-control-active-dark));
+  --bg-control-hover: light-dark(
+    var(--palette-control-hover-light),
+    var(--palette-control-hover-dark)
+  );
+  --bg-control-active: light-dark(
+    var(--palette-control-active-light),
+    var(--palette-control-active-dark)
+  );
   --bg-modal: light-dark(var(--palette-modal-light), var(--palette-modal-dark));
 
   --text-primary: light-dark(var(--palette-text-light), var(--palette-text-dark));
+  --text-secondary: light-dark(
+    var(--palette-text-secondary-light),
+    var(--palette-text-secondary-dark)
+  );
   --text-muted: light-dark(var(--palette-text-muted-light), var(--palette-text-muted-dark));
 
   --border-subtle: light-dark(var(--palette-border-light), var(--palette-border-dark));
-  --accent-color: light-dark(var(--palette-accent-light), var(--palette-accent-dark));
-  --accent-surface: light-dark(var(--palette-accent-surface-light), var(--palette-accent-surface-dark));
-  --gold-accent: light-dark(#b45309, #fcd34d);
-  --gold-surface: light-dark(rgba(217, 119, 6, 0.14), rgba(251, 191, 36, 0.14));
-  --gold-border: light-dark(rgba(180, 83, 9, 0.55), rgba(252, 211, 77, 0.72));
-  --gold-pill-gradient: linear-gradient(180deg, #ffe299 0%, #f4b94a 58%, #d68924 100%);
-  --gold-cta-gradient: linear-gradient(90deg, #f1c670 0%, #df9236 100%);
-  --selector-card-bg: light-dark(rgba(255, 255, 255, 0.88), rgba(24, 23, 28, 0.74));
+  --border-strong: light-dark(
+    var(--palette-border-strong-light),
+    var(--palette-border-strong-dark)
+  );
+
+  /* Unified Champagne-Gold Luxury Accent System */
+  --gold-accent: light-dark(#9a5b06, #f6c96b);
+  --gold-accent-bright: light-dark(#b46909, #fde29b);
+  --gold-surface: light-dark(rgba(202, 138, 4, 0.13), rgba(246, 201, 107, 0.14));
+  --gold-surface-strong: light-dark(rgba(202, 138, 4, 0.22), rgba(246, 201, 107, 0.24));
+  --gold-border: light-dark(rgba(161, 98, 7, 0.45), rgba(246, 201, 107, 0.58));
+  --gold-glow: light-dark(rgba(202, 138, 4, 0.2), rgba(246, 201, 107, 0.28));
+
+  --accent-color: var(--gold-accent);
+  --accent-surface: var(--gold-surface);
+
+  --gold-pill-gradient: linear-gradient(180deg, #ffe9ad 0%, #f4be55 55%, #d68a24 100%);
+  --gold-cta-gradient: linear-gradient(135deg, #f8d483 0%, #e7a43d 52%, #c97d1c 100%);
+
+  --selector-card-bg: light-dark(rgba(255, 255, 255, 0.9), rgba(20, 19, 26, 0.8));
   --selector-left-bg: light-dark(
-    radial-gradient(circle at 50% 65%, rgba(251, 191, 36, 0.18), rgba(226, 232, 240, 0.55) 75%),
-    radial-gradient(circle at 50% 65%, rgba(251, 191, 36, 0.15), rgba(14, 13, 17, 0.78) 72%)
+    radial-gradient(circle at 50% 62%, rgba(245, 185, 66, 0.22), rgba(235, 231, 221, 0.72) 74%),
+    radial-gradient(circle at 50% 62%, rgba(246, 201, 107, 0.17), rgba(11, 11, 16, 0.88) 74%)
   );
-  --hero-scrim: light-dark(
-    linear-gradient(90deg, rgba(238, 242, 247, 0.88) 0%, rgba(238, 242, 247, 0.62) 48%, rgba(238, 242, 247, 0.16) 100%),
-    radial-gradient(ellipse at 36% 48%, rgba(12, 11, 14, 0.42) 0%, rgba(12, 11, 14, 0.12) 60%, rgba(12, 11, 14, 0.7) 100%)
+  --play-vignette: light-dark(
+    radial-gradient(circle at 50% 48%, transparent 52%, rgba(212, 207, 195, 0.52) 100%),
+    radial-gradient(circle at 50% 48%, transparent 46%, rgba(4, 4, 7, 0.68) 100%)
   );
+
   --shadow-color: light-dark(var(--palette-shadow-light), var(--palette-shadow-dark));
-  --title-gradient: light-dark(
-    linear-gradient(90deg, #dc2626, #d97706, #16a34a, #2563eb),
-    linear-gradient(90deg, #ff4d4d, #ffff00, #00ff00, #0000ff)
+  --shadow-elevated: light-dark(
+    var(--palette-shadow-elevated-light),
+    var(--palette-shadow-elevated-dark)
   );
-  --title-glow: light-dark(0 2px 12px rgba(15, 23, 42, 0.12), 0 0 15px rgba(255, 255, 255, 0.4));
 
   accent-color: var(--accent-color);
 }
