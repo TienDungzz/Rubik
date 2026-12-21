@@ -1,5 +1,12 @@
 {
   "instruction": "Drag directly on a cube face to twist layers, drag background to orbit, or use buttons / R, L, U, D, F, B keys.",
+  "dock": {
+    "hint": "Drag faces to twist · Drag space to orbit",
+    "keysHint": "Keys R L U D F B",
+    "hideKeypad": "Hide keypad",
+    "showKeypad": "Show keypad",
+    "groupLabel": "Layer rotation keypad"
+  },
   "hud": {
     "label": "Game HUD",
     "time": "Time",
@@ -21,9 +28,10 @@
     }
   },
   "solved": {
+    "badge": "Puzzle Mastered",
     "title": "Congratulations!",
-    "subtitle": "You have solved the cube!",
+    "subtitle": "You solved the puzzle with precision!",
     "playAgain": "Play Again",
-    "backHome": "Back"
+    "backHome": "Back to Studio"
   }
 }

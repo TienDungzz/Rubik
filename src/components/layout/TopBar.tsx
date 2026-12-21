@@ -4,12 +4,14 @@ import SettingsModal from '../settings/SettingsModal';
 
 export interface TopBarProps {
     leftSlot?: ReactNode;
+    centerSlot?: ReactNode;
     rightSlot?: ReactNode;
     showGameplaySettings?: boolean;
 }
 
 export default function TopBar({
     leftSlot,
+    centerSlot,
     rightSlot,
     showGameplaySettings = false,
 }: TopBarProps) {
@@ -19,8 +21,9 @@ export default function TopBar({
     return (
         <>
             <header className="top-bar">
-                <div className="top-bar__slot">{leftSlot}</div>
-                <div className="top-bar__slot">
+                <div className="top-bar__slot top-bar__slot--left">{leftSlot}</div>
+                <div className="top-bar__slot top-bar__slot--center">{centerSlot}</div>
+                <div className="top-bar__slot top-bar__slot--right">
                     {rightSlot}
                     <button
                         type="button"
@@ -35,7 +38,7 @@ export default function TopBar({
                             viewBox="0 0 24 24"
                             fill="none"
                             stroke="currentColor"
-                            strokeWidth="2"
+                            strokeWidth="1.9"
                             strokeLinecap="round"
                             strokeLinejoin="round"
                             aria-hidden="true"

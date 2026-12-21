@@ -101,13 +101,15 @@
   --gold-cta-gradient: linear-gradient(135deg, #f8d483 0%, #e7a43d 52%, #c97d1c 100%);
 
   --selector-card-bg: light-dark(rgba(255, 255, 255, 0.9), rgba(20, 19, 26, 0.8));
-  --selector-left-bg: light-dark(
-    radial-gradient(circle at 50% 62%, rgba(245, 185, 66, 0.22), rgba(235, 231, 221, 0.72) 74%),
-    radial-gradient(circle at 50% 62%, rgba(246, 201, 107, 0.17), rgba(11, 11, 16, 0.88) 74%)
+  --selector-left-bg: radial-gradient(
+    circle at 50% 62%,
+    light-dark(rgba(245, 185, 66, 0.22), rgba(246, 201, 107, 0.18)),
+    light-dark(rgba(235, 231, 221, 0.72), rgba(11, 11, 16, 0.88)) 74%
   );
-  --play-vignette: light-dark(
-    radial-gradient(circle at 50% 48%, transparent 52%, rgba(212, 207, 195, 0.52) 100%),
-    radial-gradient(circle at 50% 48%, transparent 46%, rgba(4, 4, 7, 0.68) 100%)
+  --play-vignette: radial-gradient(
+    circle at 50% 48%,
+    transparent 48%,
+    light-dark(rgba(208, 202, 188, 0.5), rgba(3, 3, 6, 0.68)) 100%
   );
 
   --shadow-color: light-dark(var(--palette-shadow-light), var(--palette-shadow-dark));

@@ -10,6 +10,10 @@
       if (savedScheme === 'light' || savedScheme === 'dark') {
         document.querySelector('meta[name="color-scheme"]').setAttribute('content', savedScheme);
         document.documentElement.dataset.theme = savedScheme;
+      } else {
+        document.documentElement.dataset.theme = window.matchMedia('(prefers-color-scheme: dark)').matches
+          ? 'dark'
+          : 'light';
       }
     } catch (_) {}
   </script>
