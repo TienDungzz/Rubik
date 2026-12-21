@@ -1,8 +1,11 @@
 {
   "title": "Rubik 3D",
+  "eyebrow": "5 dòng Rubik · Mô phỏng 3D thời gian thực",
   "subtitle": "Chinh phục những khối xoay 3D biểu tượng trong không gian ánh kim sang trọng.",
-  "playNow": "Play Now",
+  "playNow": "Khám phá ngay",
+  "studioEyebrow": "Phòng Trưng Bày 3D",
   "preview": {
+    "liveBadge": "Mô hình 3D",
     "specs": "{{pieces}} mảnh · góc {{angle}}°",
     "dragHint": "Kéo để xoay 3D",
     "aria": "Mô hình xem trước Rubik 3D"
@@ -10,6 +13,12 @@
   "picker": {
     "typeLabel": "Loại Rubik",
     "variantLabel": "Kích thước / Biến thể"
+  },
+  "specs": {
+    "aria": "Thông số khối Rubik",
+    "pieces": "Số mảnh",
+    "angle": "Góc xoay",
+    "style": "Cấp độ"
   },
   "startButton": "Bắt đầu giải"
 }

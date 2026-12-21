@@ -334,19 +334,30 @@ export class SceneManager {
 
         const dist = puzzle.getRecommendedCameraDistance();
         const initialPosDir = this.previewMode
-            ? new THREE.Vector3(0.55, 0.36, 0.92).normalize()
+            ? new THREE.Vector3(0.56, 0.34, 0.92).normalize()
             : new THREE.Vector3(0.35, 0.35, 1.0).normalize();
-        this.camera.position.copy(initialPosDir.multiplyScalar(this.previewMode ? dist * 1.12 : dist));
+        this.camera.position.copy(
+            initialPosDir.multiplyScalar(this.previewMode ? dist * 1.24 : dist)
+        );
 
         if (this.previewMode && this.pedestalGroup) {
+            puzzle.group.position.set(0, 0, 0);
             const box = new THREE.Box3().setFromObject(puzzle.group);
-            const radius = box.getSize(new THREE.Vector3()).length() * 0.5;
-            const scale = Math.max(0.82, Math.min(1.55, radius / 2.35));
+            const sizeVec = box.getSize(new THREE.Vector3());
+            const radius = sizeVec.length() * 0.5;
+            const scale = Math.max(0.84, Math.min(1.48, radius / 2.4));
             this.pedestalGroup.scale.setScalar(scale);
-            this.previewBaseY = 0.42;
+
+            const hoverGap = 0.44 * scale;
+            const rawPedestalY = box.min.y - hoverGap;
+            const ensembleTop = box.max.y;
+            const ensembleBottom = rawPedestalY - 0.14 * scale;
+            const centerShiftY = -((ensembleTop + ensembleBottom) * 0.5) + 0.1;
+
+            this.previewBaseY = centerShiftY;
             puzzle.group.position.y = this.previewBaseY;
-            this.pedestalGroup.position.y = box.min.y + this.previewBaseY - 0.72;
-            this.camera.lookAt(0, -0.15, 0);
+            this.pedestalGroup.position.y = rawPedestalY + centerShiftY;
+            this.camera.lookAt(0, 0, 0);
         } else {
             this.camera.lookAt(puzzle.group.position);
         }
