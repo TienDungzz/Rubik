@@ -1643,6 +1643,240 @@ dialog.app-dialog[open]:where(:not([data-closing]))::backdrop {
   }
 }
 
+/* ==========================================================================
+   3D Algorithm Player Widget (Ruwix-Style Interactive Demo)
+   ========================================================================== */
+
+.alg-player {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  max-width: 340px;
+  padding: 14px;
+  box-sizing: border-box;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface-strong);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 12px 32px var(--shadow-color);
+  gap: 10px;
+}
+
+.alg-player--compact {
+  max-width: 280px;
+  padding: 12px;
+}
+
+.alg-player__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.alg-player__title {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.alg-player__speed-btn {
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-control);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.alg-player__speed-btn:hover {
+  background: var(--bg-control-hover);
+  border-color: var(--gold-border);
+  color: var(--gold-accent);
+}
+
+.alg-player__speed-btn--floating {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+}
+
+.alg-player__stage-wrap {
+  position: relative;
+  width: 100%;
+  height: 230px;
+  border-radius: var(--radius-md);
+  background: var(--selector-left-bg);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+}
+
+.alg-player--compact .alg-player__stage-wrap {
+  height: 196px;
+}
+
+.alg-player__canvas {
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+
+.alg-player__canvas:active {
+  cursor: grabbing;
+}
+
+.alg-player__placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.alg-player__activate-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--gold-border);
+  background: var(--gold-surface);
+  color: var(--gold-accent);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform var(--transition-fast), background-color var(--transition-fast);
+}
+
+.alg-player__activate-btn:hover {
+  transform: translateY(-1px);
+  background: var(--gold-surface-strong);
+}
+
+.alg-player__notation {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px;
+  min-height: 30px;
+  padding: 4px 2px;
+}
+
+.alg-player__token {
+  padding: 4px 7px;
+  border-radius: var(--radius-xs);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.94rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.alg-player__token:hover {
+  background: var(--bg-control-hover);
+}
+
+.alg-player__token.is-done {
+  color: var(--text-muted);
+}
+
+.alg-player__token.is-next {
+  background: var(--gold-surface);
+  border-color: var(--gold-border);
+  color: var(--gold-accent);
+}
+
+.alg-player__controls {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.alg-player__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-control);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: transform var(--transition-fast), background-color var(--transition-fast),
+    border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.alg-player__btn:hover:not(:disabled) {
+  background: var(--bg-control-hover);
+  border-color: var(--gold-border);
+}
+
+.alg-player__btn:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.alg-player__btn:disabled {
+  opacity: 0.36;
+  cursor: not-allowed;
+}
+
+.alg-player__btn--accent:not(:disabled) {
+  background: var(--gold-surface);
+  border-color: var(--gold-border);
+  color: var(--gold-accent);
+}
+
+.alg-player__btn--primary:not(:disabled) {
+  background: var(--gold-cta-gradient);
+  border-color: rgba(255, 242, 204, 0.5);
+  color: #1b1203;
+  box-shadow: 0 6px 18px rgba(214, 138, 36, 0.3);
+}
+
+.alg-player__footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.alg-player__progress-track {
+  flex: 1;
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-control);
+  overflow: hidden;
+}
+
+.alg-player__progress-fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--gold-cta-gradient);
+  transition: width var(--transition-fast);
+}
+
+.alg-player__counter {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+  min-width: 36px;
+  text-align: right;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .luxury-hero__img,
   .rubik-wordmark__img,

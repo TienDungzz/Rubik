@@ -135,7 +135,17 @@ export class CubePuzzle extends BasePuzzle {
         this.interiorMaterial?.color.setHex(theme.innerPlasticColor);
     }
 
-    selectLayerPieces(axis: AxisName, layerValue: number): THREE.Object3D[] {
+    selectLayerPieces(
+        axis: AxisName,
+        layerValue: number,
+        _axisVec?: [number, number, number],
+        layerValues?: readonly number[]
+    ): THREE.Object3D[] {
+        if (layerValues && layerValues.length > 0) {
+            return this.group.children.filter((piece) =>
+                layerValues.some((lv) => Math.abs(piece.position[axis] - lv) < 0.1)
+            );
+        }
         return this.group.children.filter(
             (piece) => Math.abs(piece.position[axis] - layerValue) < 0.1
         );

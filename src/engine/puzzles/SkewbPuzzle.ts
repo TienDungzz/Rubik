@@ -12,14 +12,16 @@ import {
 
 const HALF_EXTENT = 1.2;
 const GAP = 0.03;
-const TURN_ANGLE = (2 * Math.PI) / 3;
+export const SKEWB_TURN_ANGLE = (2 * Math.PI) / 3;
+const TURN_ANGLE = SKEWB_TURN_ANGLE;
 
-const DIAGONAL_AXES: readonly THREE.Vector3[] = [
+export const SKEWB_DIAGONAL_AXES: readonly THREE.Vector3[] = [
     new THREE.Vector3(1, 1, 1).normalize(),
     new THREE.Vector3(-1, 1, -1).normalize(),
     new THREE.Vector3(-1, -1, 1).normalize(),
     new THREE.Vector3(1, -1, -1).normalize(),
 ];
+const DIAGONAL_AXES = SKEWB_DIAGONAL_AXES;
 
 const ALL_CORNER_VECTORS: readonly THREE.Vector3[] = [
     ...DIAGONAL_AXES,

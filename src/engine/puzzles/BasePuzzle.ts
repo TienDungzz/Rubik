@@ -29,7 +29,8 @@ export abstract class BasePuzzle {
     abstract selectLayerPieces(
         axis: AxisName,
         layerValue: number,
-        axisVec?: [number, number, number]
+        axisVec?: [number, number, number],
+        layerValues?: readonly number[]
     ): THREE.Object3D[];
 
     /**
@@ -62,7 +63,9 @@ export abstract class BasePuzzle {
      * Attaches the target slice to a temporary pivot group for animated rotation.
      */
     beginLayerRotation(move: PuzzleMove): LayerRotationContext {
-        const activePieces = this.selectLayerPieces(move.axis, move.layerValue, move.axisVec);
+        const activePieces = move.isWholePuzzle
+            ? [...this.group.children]
+            : this.selectLayerPieces(move.axis, move.layerValue, move.axisVec, move.layerValues);
         const pivot = new THREE.Group();
         this.group.add(pivot);
         for (const piece of activePieces) {

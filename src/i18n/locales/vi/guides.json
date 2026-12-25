@@ -1,0 +1,15 @@
+{
+  "player": {
+    "regionLabel": "Trình mô phỏng công thức 3D",
+    "canvasAria": "Mô hình 3D minh họa từng bước công thức",
+    "notation": "Chuỗi ký hiệu công thức",
+    "reset": "Đặt lại về bước đầu",
+    "prev": "Lùi 1 bước",
+    "next": "Tiến 1 bước",
+    "play": "Tự động phát công thức",
+    "pause": "Tạm dừng",
+    "speed": "Tốc độ phát",
+    "load3D": "Mở mô phỏng 3D",
+    "jumpToStep": "Nhảy tới bước {{step}}"
+  }
+}

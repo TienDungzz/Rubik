@@ -12,9 +12,11 @@ import {
 
 const INRADIUS = 1.65;
 const CUT_RATIO = 0.72;
-const CUT_DEPTH = INRADIUS * CUT_RATIO;
+export const MEGAMINX_CUT_DEPTH = INRADIUS * CUT_RATIO;
+const CUT_DEPTH = MEGAMINX_CUT_DEPTH;
 const GAP = 0.025;
-const TURN_ANGLE = (2 * Math.PI) / 5;
+export const MEGAMINX_TURN_ANGLE = (2 * Math.PI) / 5;
+const TURN_ANGLE = MEGAMINX_TURN_ANGLE;
 
 function createDodecahedronNormals(): THREE.Vector3[] {
     const normals: THREE.Vector3[] = [
@@ -40,7 +42,8 @@ function createDodecahedronNormals(): THREE.Vector3[] {
     return normals;
 }
 
-const FACE_NORMALS: readonly THREE.Vector3[] = createDodecahedronNormals();
+export const MEGAMINX_FACE_NORMALS: readonly THREE.Vector3[] = createDodecahedronNormals();
+const FACE_NORMALS = MEGAMINX_FACE_NORMALS;
 
 function computeMegaminxMasks(): number[][] {
     const isAdjacent = (a: number, b: number) => a !== b && FACE_NORMALS[a].dot(FACE_NORMALS[b]) > 0.4;
