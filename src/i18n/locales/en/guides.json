@@ -49,6 +49,28 @@
     "recognitionLabel": "Recognition",
     "closeModal": "Close 3D preview"
   },
+  "progress": {
+    "learned": "Learned",
+    "markLearned": "Mark learned",
+    "completed": "Completed",
+    "markStepDone": "Mark done",
+    "unlearnedOnly": "Unlearned only",
+    "stepsCount": "Beginner progress: {{done}}/{{total}} steps",
+    "algsCount": "{{done}}/{{total}} learned",
+    "hubSummary": "Progress: {{done}}/{{total}}",
+    "resetGuide": "Reset progress"
+  },
+  "drawer": {
+    "title": "Quick Guide",
+    "subtitle": "Your active 3D solve stays paused safely",
+    "close": "Close quick guide",
+    "tabBeginner": "Beginner",
+    "tabAdvanced": "Algorithms",
+    "searchPlaceholder": "Quick search algorithms...",
+    "showDemo": "3D Demo",
+    "hideDemo": "Hide 3D",
+    "openFullGuide": "Open full Academy guide"
+  },
   "player": {
     "regionLabel": "3D Algorithm Player",
     "canvasAria": "Interactive 3D algorithm demonstration cube",

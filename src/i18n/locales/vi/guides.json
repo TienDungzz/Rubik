@@ -49,6 +49,28 @@
     "recognitionLabel": "Nhận diện",
     "closeModal": "Đóng mô phỏng 3D"
   },
+  "progress": {
+    "learned": "Đã thuộc",
+    "markLearned": "Đánh dấu đã thuộc",
+    "completed": "Đã hoàn thành",
+    "markStepDone": "Đánh dấu đã xong",
+    "unlearnedOnly": "Chỉ xem chưa thuộc",
+    "stepsCount": "Tiến độ cơ bản: {{done}}/{{total}} bước",
+    "algsCount": "Đã thuộc {{done}}/{{total}}",
+    "hubSummary": "Tiến độ: {{done}}/{{total}}",
+    "resetGuide": "Đặt lại tiến độ"
+  },
+  "drawer": {
+    "title": "Tra Cứu Nhanh",
+    "subtitle": "Giữ nguyên ván chơi 3D hiện tại của bạn",
+    "close": "Đóng tra cứu nhanh",
+    "tabBeginner": "Cơ bản",
+    "tabAdvanced": "Công thức",
+    "searchPlaceholder": "Tìm nhanh công thức...",
+    "showDemo": "Xem 3D",
+    "hideDemo": "Ẩn 3D",
+    "openFullGuide": "Mở trang hướng dẫn đầy đủ"
+  },
   "player": {
     "regionLabel": "Trình mô phỏng công thức 3D",
     "canvasAria": "Mô hình 3D minh họa từng bước công thức",

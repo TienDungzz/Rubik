@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import PuzzleIcon from '../../components/common/PuzzleIcon';
@@ -6,6 +6,7 @@ import TopBar from '../../components/layout/TopBar';
 import { KEYBOARD_MOVE_MAP } from '../../config/constants';
 import { resolvePuzzleSelection } from '../../config/puzzleRegistry';
 import { getGuideSlugForSelection } from '../../data/guides';
+import QuickGuideDrawer from '../guides/QuickGuideDrawer';
 import { usePuzzleEngine } from '../../hooks/usePuzzleEngine';
 import { useSettings } from '../../hooks/useSettings';
 import { useTheme } from '../../hooks/useTheme';
@@ -28,6 +29,7 @@ export default function PlayPage() {
     const { t } = useTranslation(['common', 'puzzles', 'guides']);
 
     const timer = useTimer();
+    const [isQuickGuideOpen, setIsQuickGuideOpen] = useState(false);
 
     const state = location.state as PlayLocationState | null;
     const rawPuzzleId = searchParams.get('puzzle') || 'cube';
@@ -145,11 +147,7 @@ export default function PlayPage() {
                     <button
                         type="button"
                         className="nav-pill-btn"
-                        onClick={() =>
-                            navigate(
-                                `/guides/${getGuideSlugForSelection(puzzleEntry.id, variantId)}`
-                            )
-                        }
+                        onClick={() => setIsQuickGuideOpen(true)}
                         title={t('guides:nav.viewGuide')}
                     >
                         <svg
@@ -187,6 +185,12 @@ export default function PlayPage() {
                 moveCount={moveCount}
                 onPlayAgain={handleScramble}
                 onBack={() => navigate('/')}
+            />
+
+            <QuickGuideDrawer
+                isOpen={isQuickGuideOpen}
+                guideSlug={getGuideSlugForSelection(puzzleEntry.id, variantId)}
+                onClose={() => setIsQuickGuideOpen(false)}
             />
         </div>
     );
