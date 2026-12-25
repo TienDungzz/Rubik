@@ -9,6 +9,7 @@ import {
     resolvePuzzleGuide,
     type AlgorithmCase,
 } from '../../data/guides';
+import { useGuideProgress } from '../../hooks/useGuideProgress';
 import AlgorithmPlayer3D from './AlgorithmPlayer3D';
 import AlgorithmPreviewDialog from './AlgorithmPreviewDialog';
 import CasePatternSvg from './CasePatternSvg';
@@ -26,13 +27,32 @@ export default function PuzzleGuidePage() {
     const [activeTab, setActiveTab] = useState<GuideTabId>('overview');
     const [searchQuery, setSearchQuery] = useState('');
     const [selectedGroup, setSelectedGroup] = useState<string>('all');
+    const [onlyUnlearned, setOnlyUnlearned] = useState(false);
     const [previewCase, setPreviewCase] = useState<AlgorithmCase | null>(null);
+    const {
+        isStepDone,
+        isCaseLearned,
+        toggleStepDone,
+        toggleCaseLearned,
+        countStepsDone,
+        countCasesLearned,
+        resetItems,
+    } = useGuideProgress();
 
     useEffect(() => {
         setSearchQuery('');
         setSelectedGroup('all');
+        setOnlyUnlearned(false);
         setPreviewCase(null);
     }, [guide.slug]);
+
+    const guideStepIds = useMemo(() => guide.beginnerSteps.map((s) => s.id), [guide]);
+    const guideCaseIds = useMemo(
+        () => guide.advancedSections.flatMap((s) => s.cases.map((c) => c.id)),
+        [guide]
+    );
+    const doneStepsCount = countStepsDone(guideStepIds);
+    const learnedCasesCount = countCasesLearned(guideCaseIds);
 
     const allAdvancedGroups = useMemo(() => {
         const map = new Map<string, string>();
@@ -55,6 +75,9 @@ export default function PuzzleGuidePage() {
                     if (selectedGroup !== 'all' && c.group !== selectedGroup) {
                         return false;
                     }
+                    if (onlyUnlearned && isCaseLearned(c.id)) {
+                        return false;
+                    }
                     if (!q) return true;
                     const hay = [
                         c.code ?? '',
@@ -70,7 +93,7 @@ export default function PuzzleGuidePage() {
                 }),
             }))
             .filter((section) => section.cases.length > 0);
-    }, [guide, searchQuery, selectedGroup]);
+    }, [guide, searchQuery, selectedGroup, onlyUnlearned, isCaseLearned]);
 
     return (
         <div className="guide-shell">
@@ -211,18 +234,57 @@ export default function PuzzleGuidePage() {
                 {/* TAB 2: BEGINNER'S METHOD */}
                 {activeTab === 'beginner' && (
                     <section className="guide-panel" role="tabpanel">
-                        <div className="guide-section-block__head">
-                            <h2>{pickLocalized(guide.beginnerTitle, lang)}</h2>
-                            <p>{pickLocalized(guide.beginnerIntro, lang)}</p>
+                        <div className="guide-section-block__head guide-section-block__head--row">
+                            <div>
+                                <h2>{pickLocalized(guide.beginnerTitle, lang)}</h2>
+                                <p>{pickLocalized(guide.beginnerIntro, lang)}</p>
+                            </div>
+                            <div className="guide-progress-summary">
+                                <span>
+                                    {t('progress.stepsCount', {
+                                        done: doneStepsCount,
+                                        total: guideStepIds.length,
+                                    })}
+                                </span>
+                                {doneStepsCount > 0 && (
+                                    <button
+                                        type="button"
+                                        className="guide-reset-link"
+                                        onClick={() => resetItems(guideStepIds, [])}
+                                    >
+                                        {t('progress.resetGuide')}
+                                    </button>
+                                )}
+                            </div>
                         </div>
 
                         <div className="beginner-steps">
-                            {guide.beginnerSteps.map((step) => (
-                                <article key={step.id} className="beginner-step-card">
+                            {guide.beginnerSteps.map((step) => {
+                                const done = isStepDone(step.id);
+                                return (
+                                <article
+                                    key={step.id}
+                                    className={`beginner-step-card ${done ? 'is-completed' : ''}`}
+                                >
                                     <div className="beginner-step-card__copy">
-                                        <span className="beginner-step-card__num">
-                                            {t('detail.stepLabel', { num: step.number })}
-                                        </span>
+                                        <div className="beginner-step-card__top-row">
+                                            <span className="beginner-step-card__num">
+                                                {t('detail.stepLabel', { num: step.number })}
+                                            </span>
+                                            <button
+                                                type="button"
+                                                className={`learned-pill-btn ${
+                                                    done ? 'is-learned' : ''
+                                                }`}
+                                                aria-pressed={done}
+                                                onClick={() => toggleStepDone(step.id)}
+                                            >
+                                                {done ? '✓ ' : ''}
+                                                {done
+                                                    ? t('progress.completed')
+                                                    : t('progress.markStepDone')}
+                                            </button>
+                                        </div>
                                         <h3 className="beginner-step-card__title">
                                             {pickLocalized(step.title, lang)}
                                         </h3>
@@ -267,7 +329,8 @@ export default function PuzzleGuidePage() {
                                         </div>
                                     )}
                                 </article>
-                            ))}
+                                );
+                            })}
                         </div>
                     </section>
                 )}
@@ -276,14 +339,43 @@ export default function PuzzleGuidePage() {
                 {activeTab === 'advanced' && (
                     <section className="guide-panel" role="tabpanel">
                         <div className="alg-toolbar">
-                            <input
-                                type="search"
-                                className="alg-search-input"
-                                value={searchQuery}
-                                onChange={(e) => setSearchQuery(e.target.value)}
-                                placeholder={t('detail.searchPlaceholder')}
-                                aria-label={t('detail.searchPlaceholder')}
-                            />
+                            <div className="alg-toolbar__top">
+                                <input
+                                    type="search"
+                                    className="alg-search-input"
+                                    value={searchQuery}
+                                    onChange={(e) => setSearchQuery(e.target.value)}
+                                    placeholder={t('detail.searchPlaceholder')}
+                                    aria-label={t('detail.searchPlaceholder')}
+                                />
+
+                                <button
+                                    type="button"
+                                    className={`picker-chip ${onlyUnlearned ? 'is-active' : ''}`}
+                                    aria-pressed={onlyUnlearned}
+                                    onClick={() => setOnlyUnlearned((prev) => !prev)}
+                                >
+                                    {t('progress.unlearnedOnly')}
+                                </button>
+                            </div>
+
+                            <div className="alg-toolbar__meta">
+                                <span className="guide-progress-pill">
+                                    {t('progress.algsCount', {
+                                        done: learnedCasesCount,
+                                        total: guideCaseIds.length,
+                                    })}
+                                </span>
+                                {learnedCasesCount > 0 && (
+                                    <button
+                                        type="button"
+                                        className="guide-reset-link"
+                                        onClick={() => resetItems([], guideCaseIds)}
+                                    >
+                                        {t('progress.resetGuide')}
+                                    </button>
+                                )}
+                            </div>
 
                             {allAdvancedGroups.length > 1 && (
                                 <div className="alg-group-chips" role="group">
@@ -315,16 +407,38 @@ export default function PuzzleGuidePage() {
                         {filteredSections.length === 0 ? (
                             <p className="alg-empty">{t('detail.noResults')}</p>
                         ) : (
-                            filteredSections.map((section) => (
+                            filteredSections.map((section) => {
+                                const origSection = guide.advancedSections.find(
+                                    (s) => s.id === section.id
+                                );
+                                const sectionIds = (origSection ?? section).cases.map((c) => c.id);
+                                const sectionDone = countCasesLearned(sectionIds);
+
+                                return (
                                 <div key={section.id} className="alg-section">
-                                    <div className="guide-section-block__head">
-                                        <h2>{pickLocalized(section.title, lang)}</h2>
-                                        <p>{pickLocalized(section.subtitle, lang)}</p>
+                                    <div className="guide-section-block__head guide-section-block__head--row">
+                                        <div>
+                                            <h2>{pickLocalized(section.title, lang)}</h2>
+                                            <p>{pickLocalized(section.subtitle, lang)}</p>
+                                        </div>
+                                        <span className="guide-progress-pill">
+                                            {t('progress.algsCount', {
+                                                done: sectionDone,
+                                                total: sectionIds.length,
+                                            })}
+                                        </span>
                                     </div>
 
                                     <div className="alg-grid">
-                                        {section.cases.map((algCase) => (
-                                            <article key={algCase.id} className="alg-case-card">
+                                        {section.cases.map((algCase) => {
+                                            const learned = isCaseLearned(algCase.id);
+                                            return (
+                                            <article
+                                                key={algCase.id}
+                                                className={`alg-case-card ${
+                                                    learned ? 'is-learned' : ''
+                                                }`}
+                                            >
                                                 <div className="alg-case-card__head">
                                                     {algCase.pattern && (
                                                         <CasePatternSvg
@@ -364,27 +478,47 @@ export default function PuzzleGuidePage() {
                                                     {algCase.algorithm}
                                                 </code>
 
-                                                <button
-                                                    type="button"
-                                                    className="alg-case-card__btn"
-                                                    onClick={() => setPreviewCase(algCase)}
-                                                >
-                                                    <svg
-                                                        width="14"
-                                                        height="14"
-                                                        viewBox="0 0 24 24"
-                                                        fill="currentColor"
-                                                        aria-hidden="true"
+                                                <div className="alg-case-card__actions">
+                                                    <button
+                                                        type="button"
+                                                        className="alg-case-card__btn"
+                                                        onClick={() => setPreviewCase(algCase)}
                                                     >
-                                                        <polygon points="6 4 20 12 6 20 6 4" />
-                                                    </svg>
-                                                    <span>{t('detail.view3D')}</span>
-                                                </button>
+                                                        <svg
+                                                            width="14"
+                                                            height="14"
+                                                            viewBox="0 0 24 24"
+                                                            fill="currentColor"
+                                                            aria-hidden="true"
+                                                        >
+                                                            <polygon points="6 4 20 12 6 20 6 4" />
+                                                        </svg>
+                                                        <span>{t('detail.view3D')}</span>
+                                                    </button>
+
+                                                    <button
+                                                        type="button"
+                                                        className={`learned-pill-btn ${
+                                                            learned ? 'is-learned' : ''
+                                                        }`}
+                                                        aria-pressed={learned}
+                                                        onClick={() =>
+                                                            toggleCaseLearned(algCase.id)
+                                                        }
+                                                    >
+                                                        {learned ? '✓ ' : ''}
+                                                        {learned
+                                                            ? t('progress.learned')
+                                                            : t('progress.markLearned')}
+                                                    </button>
+                                                </div>
                                             </article>
-                                        ))}
+                                            );
+                                        })}
                                     </div>
                                 </div>
-                            ))
+                                );
+                            })
                         )}
                     </section>
                 )}
@@ -394,6 +528,8 @@ export default function PuzzleGuidePage() {
                 activeCase={previewCase}
                 puzzleId={guide.puzzleId}
                 defaultVariantId={guide.defaultVariantId}
+                isLearned={previewCase ? isCaseLearned(previewCase.id) : false}
+                onToggleLearned={toggleCaseLearned}
                 onClose={() => setPreviewCase(null)}
             />
         </div>

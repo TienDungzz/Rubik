@@ -9,6 +9,8 @@ export interface AlgorithmPreviewDialogProps {
     activeCase: AlgorithmCase | null;
     puzzleId: NotationPuzzleKind;
     defaultVariantId: string;
+    isLearned?: boolean;
+    onToggleLearned?: (caseId: string) => void;
     onClose: () => void;
 }
 
@@ -16,6 +18,8 @@ export default function AlgorithmPreviewDialog({
     activeCase,
     puzzleId,
     defaultVariantId,
+    isLearned = false,
+    onToggleLearned,
     onClose,
 }: AlgorithmPreviewDialogProps) {
     const { i18n, t } = useTranslation('guides');
@@ -120,6 +124,20 @@ export default function AlgorithmPreviewDialog({
                                 </span>{' '}
                                 {pickLocalized(activeCase.recognition, lang)}
                             </div>
+                        )}
+
+                        {onToggleLearned && (
+                            <button
+                                type="button"
+                                className={`learned-pill-btn learned-pill-btn--wide ${
+                                    isLearned ? 'is-learned' : ''
+                                }`}
+                                aria-pressed={isLearned}
+                                onClick={() => onToggleLearned(activeCase.id)}
+                            >
+                                {isLearned ? '✓ ' : ''}
+                                {isLearned ? t('progress.learned') : t('progress.markLearned')}
+                            </button>
                         )}
                     </div>
                 </>

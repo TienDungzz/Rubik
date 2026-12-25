@@ -7,6 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-25
+
+### Added
+- **Rubik 3D Solving Academy (`/guides` & `/guides/:puzzleSlug`)**: Complete Ruwix-inspired interactive learning system with 7 dedicated per-puzzle guides (`3x3`, `2x2`, `4x4 & 5x5 Big Cubes`, `Mirror Cube`, `Pyraminx`, `Skewb`, `Megaminx`) in `vi` and `en`.
+- **Deterministic WCA Notation Parser & Sticker Masking (`src/engine/notation/`)**:
+  - `algorithmParser.ts`: Supports outer faces, middle slices (`M E S`), wide/multi-layer moves (`r/Rw`, `2R`, `3Rw`), whole-cube rotations (`x y z`), Pyraminx body & tips (`U L R B / u l r b`), Skewb diagonal corners, and Megaminx 12-face `72°` turns with automatic `invertSteps()` setup.
+  - `stickerMask.ts`: Selective grey sticker masking (`full`, `cross`, `f2l`, `oll`, `pll`, `last-layer`, `corners`, `centers`, `tips`), WCA `yellow-up` orientation, and dynamic Roofpig-style floating back-face hint tiles.
+- **Interactive 3D Algorithm Player (`AlgorithmSceneController.ts`, `AlgorithmPlayer3D.tsx`)**: Step-by-step 3D playback (`Reset`, `Prev`, `Next`, `Play/Pause`), clickable notation strip, speed presets (`0.75× / 1× / 1.5×`), and `IntersectionObserver` WebGL context lifecycle protection.
+- **Lightweight 2D Pattern Diagrams (`CasePatternSvg.tsx`) & Interactive Notation Playground (`NotationPlayground.tsx`)**: Zero-WebGL SVG visualizers across all 6 geometry families plus mathematically derived 2D OLL patterns (`cubePatternDeriver.ts`).
+- **Complete Algorithm Libraries**:
+  - `3x3`: 7-step Layer-by-Layer, 8 essential F2L cases, 10 2-Look OLL, **Full 57 OLL**, and **Full 21 PLL**.
+  - `2x2`: 3-step LBL + **Full Ortega** (`7 OLL` + `5 PBL`).
+  - `4x4 & 5x5`: 4-step Reduction + **4x4 OLL/PLL Parity** & **5x5 Last 2 Edges (L2E)**.
+  - `Mirror Cube`: 6-step Shape LBL + 10 Shape OLL/PLL cases on brushed-gold `MirrorCubePuzzle`.
+  - `Pyraminx`: 4-step LBL + **Full 5 L3E** + Keyhole & L4E triggers.
+  - `Skewb`: **Sarah's Beginner (3 steps)** + **Sarah's Intermediate (7 cases)**.
+  - `Megaminx`: 6-stage LBL + **Full 4-Look Last Layer (4LLL)** with pentagonal Niklas.
+- **Learning Progress Persistence (`useGuideProgress.ts`) & In-Game `QuickGuideDrawer`**: Track completed steps & learned algorithms in `localStorage` with progress bars, `"Unlearned only"` filter, and a right-side quick lookup drawer inside `PlayPage` that preserves your active 3D solve.
+- **3D Mathematical Proof Test Suite**: Added `algorithmParser.test.ts`, `stickerMask.test.ts`, `guideCatalog.test.ts`, `cubeGuidesMath.test.ts`, `specialGuidesMath.test.ts`, and `guideProgress.test.ts` verifying every algorithm across all 7 guides directly on the 3D puzzle engines.
+
 ## [1.3.0] - 2026-12-21
 
 ### Added

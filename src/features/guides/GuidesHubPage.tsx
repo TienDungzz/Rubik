@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import PuzzleIcon from '../../components/common/PuzzleIcon';
 import TopBar from '../../components/layout/TopBar';
 import { PUZZLE_GUIDES, pickLocalized, type GuideCategory } from '../../data/guides';
+import { useGuideProgress } from '../../hooks/useGuideProgress';
 import CasePatternSvg from './CasePatternSvg';
 
 type FilterValue = 'all' | GuideCategory;
@@ -13,6 +14,7 @@ export default function GuidesHubPage() {
     const { i18n, t } = useTranslation(['guides', 'common']);
     const lang = i18n.resolvedLanguage ?? i18n.language ?? 'en';
     const [filter, setFilter] = useState<FilterValue>('all');
+    const { countStepsDone, countCasesLearned } = useGuideProgress();
 
     const visibleGuides = useMemo(
         () =>
@@ -79,7 +81,17 @@ export default function GuidesHubPage() {
                 </section>
 
                 <section className="guide-hub__grid">
-                    {visibleGuides.map((guide) => (
+                    {visibleGuides.map((guide) => {
+                        const stepIds = guide.beginnerSteps.map((s) => s.id);
+                        const caseIds = guide.advancedSections.flatMap((s) =>
+                            s.cases.map((c) => c.id)
+                        );
+                        const totalItems = stepIds.length + caseIds.length;
+                        const doneItems =
+                            countStepsDone(stepIds) + countCasesLearned(caseIds);
+                        const pct = totalItems > 0 ? Math.round((doneItems / totalItems) * 100) : 0;
+
+                        return (
                         <article key={guide.slug} className="guide-card">
                             <div className="guide-card__top">
                                 <div className="guide-card__pattern">
@@ -120,6 +132,24 @@ export default function GuidesHubPage() {
                                 </div>
                             </div>
 
+                            <div className="guide-progress-bar">
+                                <div className="guide-progress-bar__row">
+                                    <span>
+                                        {t('guides:progress.hubSummary', {
+                                            done: doneItems,
+                                            total: totalItems,
+                                        })}
+                                    </span>
+                                    <strong>{pct}%</strong>
+                                </div>
+                                <div className="guide-progress-bar__track" aria-hidden="true">
+                                    <div
+                                        className="guide-progress-bar__fill"
+                                        style={{ width: `${pct}%` }}
+                                    />
+                                </div>
+                            </div>
+
                             <div className="guide-card__actions">
                                 <button
                                     type="button"
@@ -155,7 +185,8 @@ export default function GuidesHubPage() {
                                 </button>
                             </div>
                         </article>
-                    ))}
+                        );
+                    })}
                 </section>
             </main>
         </div>
