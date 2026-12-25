@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import PuzzleIcon from '../../components/common/PuzzleIcon';
@@ -8,6 +8,7 @@ import {
     pickLocalized,
     resolvePuzzleGuide,
     type AlgorithmCase,
+    type GuideSlug,
 } from '../../data/guides';
 import AlgorithmPlayer3D from './AlgorithmPlayer3D';
 import AlgorithmPreviewDialog from './AlgorithmPreviewDialog';
@@ -15,6 +16,16 @@ import CasePatternSvg from './CasePatternSvg';
 import NotationPlayground from './NotationPlayground';
 
 type GuideTabId = 'overview' | 'beginner' | 'advanced';
+
+const SWITCHER_SHORT_LABELS: Record<GuideSlug, string> = {
+    '3x3': '3x3',
+    '2x2': '2x2',
+    'big-cubes': '4x4 & 5x5',
+    mirror: 'Mirror',
+    pyraminx: 'Pyraminx',
+    skewb: 'Skewb',
+    megaminx: 'Megaminx',
+};
 
 export default function PuzzleGuidePage() {
     const { puzzleSlug } = useParams<{ puzzleSlug: string }>();
@@ -27,11 +38,17 @@ export default function PuzzleGuidePage() {
     const [searchQuery, setSearchQuery] = useState('');
     const [selectedGroup, setSelectedGroup] = useState<string>('all');
     const [previewCase, setPreviewCase] = useState<AlgorithmCase | null>(null);
+    const activeSwitcherRef = useRef<HTMLButtonElement | null>(null);
 
     useEffect(() => {
         setSearchQuery('');
         setSelectedGroup('all');
         setPreviewCase(null);
+        activeSwitcherRef.current?.scrollIntoView({
+            behavior: 'smooth',
+            block: 'nearest',
+            inline: 'center',
+        });
     }, [guide.slug]);
 
     const allAdvancedGroups = useMemo(() => {
@@ -120,13 +137,17 @@ export default function PuzzleGuidePage() {
                         return (
                             <button
                                 key={item.slug}
+                                ref={active ? activeSwitcherRef : undefined}
                                 type="button"
-                                className={`picker-chip ${active ? 'is-active' : ''}`}
+                                className={`picker-chip guide-switcher__chip ${
+                                    active ? 'is-active' : ''
+                                }`}
                                 aria-current={active ? 'page' : undefined}
+                                title={pickLocalized(item.title, lang)}
                                 onClick={() => navigate(`/guides/${item.slug}`)}
                             >
                                 <PuzzleIcon puzzleId={item.puzzleId} size={14} />
-                                <span>{pickLocalized(item.title, lang)}</span>
+                                <span>{SWITCHER_SHORT_LABELS[item.slug]}</span>
                             </button>
                         );
                     })}
