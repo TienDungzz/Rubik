@@ -1,4 +1,54 @@
 {
+  "nav": {
+    "guides": "Guides",
+    "academy": "Academy",
+    "viewGuide": "View guide for this puzzle",
+    "practice3D": "Practice in 3D",
+    "backToAcademy": "Academy"
+  },
+  "hub": {
+    "eyebrow": "Rubik 3D Solving Academy",
+    "title": "Dedicated Guides for Every Puzzle",
+    "subtitle": "Tailored tutorials per puzzle family — covering structure, WCA notation, beginner methods, and advanced algorithm libraries with interactive 3D playback.",
+    "filters": {
+      "all": "All Puzzles (7)",
+      "cubes": "Cube Family",
+      "special": "Shape & Polyhedra"
+    },
+    "openGuide": "Open Guide",
+    "stats": {
+      "pieces": "Pieces",
+      "angle": "Turn Angle",
+      "methods": "Methods"
+    }
+  },
+  "difficulty": {
+    "beginner": "Beginner",
+    "intermediate": "Intermediate",
+    "advanced": "Advanced",
+    "expert": "Expert"
+  },
+  "detail": {
+    "tabs": {
+      "overview": "Overview & Notation",
+      "beginner": "Beginner's Method",
+      "advanced": "Advanced Algorithms"
+    },
+    "overviewHeading": "Overview & Mechanics",
+    "structureHeading": "Piece Structure",
+    "keyFactsHeading": "Key Takeaways",
+    "notationHeading": "Interactive Notation Playground",
+    "notationHint": "Click any symbol below to watch the exact 3D layer turn live.",
+    "stepLabel": "Step {{num}}",
+    "goalLabel": "Goal",
+    "tipsLabel": "Pro Tips",
+    "searchPlaceholder": "Search by code or name (e.g., OLL 57, Sune, Parity...)",
+    "filterAll": "All",
+    "noResults": "No algorithms match your current search or filter.",
+    "view3D": "Play 3D Demo",
+    "recognitionLabel": "Recognition",
+    "closeModal": "Close 3D preview"
+  },
   "player": {
     "regionLabel": "3D Algorithm Player",
     "canvasAria": "Interactive 3D algorithm demonstration cube",

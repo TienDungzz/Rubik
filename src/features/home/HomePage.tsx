@@ -6,6 +6,7 @@ import heroGoldMirror from '../../assets/hero-gold-mirror.jpg';
 import PuzzleIcon from '../../components/common/PuzzleIcon';
 import TopBar from '../../components/layout/TopBar';
 import { PUZZLE_REGISTRY } from '../../config/puzzleRegistry';
+import { getGuideSlugForSelection } from '../../data/guides';
 import HomeHeroPreview from './HomeHeroPreview';
 import RubikSnakeTitle from './RubikSnakeTitle';
 
@@ -15,7 +16,7 @@ export default function HomePage() {
     const containerRef = useRef<HTMLDivElement | null>(null);
     const selectSectionRef = useRef<HTMLElement | null>(null);
     const navigate = useNavigate();
-    const { t } = useTranslation(['home', 'puzzles']);
+    const { t } = useTranslation(['home', 'puzzles', 'guides']);
 
     const puzzleList = Object.values(PUZZLE_REGISTRY);
     const selectedEntry = PUZZLE_REGISTRY[selectedPuzzleId] ?? PUZZLE_REGISTRY.cube;
@@ -60,6 +61,28 @@ export default function HomePage() {
                             <span className="brand-pill__cell brand-pill__cell--green" />
                         </span>
                         <span className="brand-pill__text">RUBIK 3D</span>
+                    </button>
+                }
+                rightSlot={
+                    <button
+                        type="button"
+                        className="nav-pill-btn"
+                        onClick={() => navigate('/guides')}
+                    >
+                        <svg
+                            width="15"
+                            height="15"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            aria-hidden="true"
+                        >
+                            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+                        </svg>
+                        <span>{t('guides:nav.guides')}</span>
                     </button>
                 }
             />
@@ -236,23 +259,53 @@ export default function HomePage() {
                             </div>
                         </div>
 
-                        <button type="button" className="gold-cta-btn" onClick={handleStart}>
-                            <span>{t('home:startButton')}</span>
-                            <svg
-                                width="18"
-                                height="18"
-                                viewBox="0 0 24 24"
-                                fill="none"
-                                stroke="currentColor"
-                                strokeWidth="2.4"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                aria-hidden="true"
+                        <div className="studio-cta-stack">
+                            <button type="button" className="gold-cta-btn" onClick={handleStart}>
+                                <span>{t('home:startButton')}</span>
+                                <svg
+                                    width="18"
+                                    height="18"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeWidth="2.4"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    aria-hidden="true"
+                                >
+                                    <path d="M5 12h14" />
+                                    <path d="m13 6 6 6-6 6" />
+                                </svg>
+                            </button>
+
+                            <button
+                                type="button"
+                                className="studio-guide-link-btn"
+                                onClick={() =>
+                                    navigate(
+                                        `/guides/${getGuideSlugForSelection(
+                                            selectedEntry.id,
+                                            selectedVariant.id
+                                        )}`
+                                    )
+                                }
                             >
-                                <path d="M5 12h14" />
-                                <path d="m13 6 6 6-6 6" />
-                            </svg>
-                        </button>
+                                <svg
+                                    width="15"
+                                    height="15"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeWidth="2"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    aria-hidden="true"
+                                >
+                                    <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+                                </svg>
+                                <span>{t('guides:nav.viewGuide')}</span>
+                            </button>
+                        </div>
                     </div>
                 </div>
             </section>
