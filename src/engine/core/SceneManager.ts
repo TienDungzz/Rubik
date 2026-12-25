@@ -40,10 +40,18 @@ export class SceneManager {
     private readonly scene: THREE.Scene;
     private readonly camera: THREE.PerspectiveCamera;
     private readonly renderer: THREE.WebGLRenderer;
-    private readonly cameraController: CameraController;
+    private readonly cameraController: CameraController | null = null;
     private readonly raycastController: RaycastController | null = null;
     private readonly clock: THREE.Clock;
     private readonly animationQueue: AnimationQueue<PuzzleMove, LayerRotationContext | undefined>;
+
+    private isPreviewDragging = false;
+    private previewPointerId: number | null = null;
+    private previewLastX = 0;
+    private previewLastY = 0;
+    private previewVelX = 0;
+    private previewVelY = 0;
+    private previewCleanupListeners: (() => void) | null = null;
 
     private starMesh!: THREE.Points<THREE.BufferGeometry, THREE.PointsMaterial>;
     private ambientLight!: THREE.AmbientLight;
@@ -103,18 +111,20 @@ export class SceneManager {
         this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
         this.container.appendChild(this.renderer.domElement);
 
-        this.cameraController = new CameraController(this.camera, this.renderer.domElement, {
-            autoSnap: previewMode ? false : autoSnap,
-            noZoom: previewMode,
-        });
+        if (previewMode) {
+            this.initPreviewObjectDrag();
+        } else {
+            this.cameraController = new CameraController(this.camera, this.renderer.domElement, {
+                autoSnap,
+                noZoom: false,
+            });
 
-        if (!previewMode) {
             this.raycastController = new RaycastController({
                 camera: this.camera,
                 domElement: this.renderer.domElement,
                 getTargets: () => (this.puzzle ? this.puzzle.group.children : []),
-                onDragStart: () => this.cameraController.setEnabled(false),
-                onDragEnd: () => this.cameraController.setEnabled(true),
+                onDragStart: () => this.cameraController?.setEnabled(false),
+                onDragEnd: () => this.cameraController?.setEnabled(true),
                 onDragTwist: (hitPiece, faceNormalWorld, dragDirWorld, hitPointWorld) => {
                     if (!this.puzzle || this.isDisposed) return;
                     const move = this.puzzle.resolveDragMove(
@@ -314,7 +324,69 @@ export class SceneManager {
     }
 
     setAutoSnap(enabled: boolean): void {
-        this.cameraController.setAutoSnap(enabled);
+        this.cameraController?.setAutoSnap(enabled);
+    }
+
+    private initPreviewObjectDrag(): void {
+        const dom = this.renderer.domElement;
+        dom.style.touchAction = 'none';
+
+        const worldY = new THREE.Vector3(0, 1, 0);
+        const camRight = new THREE.Vector3();
+        const qY = new THREE.Quaternion();
+        const qX = new THREE.Quaternion();
+
+        const onPointerDown = (e: PointerEvent) => {
+            if (e.button !== 0 && e.pointerType === 'mouse') return;
+            this.isPreviewDragging = true;
+            this.previewPointerId = e.pointerId;
+            this.previewLastX = e.clientX;
+            this.previewLastY = e.clientY;
+            this.previewVelX = 0;
+            this.previewVelY = 0;
+            dom.setPointerCapture?.(e.pointerId);
+        };
+
+        const onPointerMove = (e: PointerEvent) => {
+            if (!this.isPreviewDragging || this.previewPointerId !== e.pointerId || !this.puzzle) {
+                return;
+            }
+            const dx = e.clientX - this.previewLastX;
+            const dy = e.clientY - this.previewLastY;
+            this.previewLastX = e.clientX;
+            this.previewLastY = e.clientY;
+
+            const rotY = dx * 0.0085;
+            const rotX = dy * 0.0085;
+            this.previewVelY = rotY;
+            this.previewVelX = rotX;
+
+            camRight.set(1, 0, 0).applyQuaternion(this.camera.quaternion).normalize();
+            qY.setFromAxisAngle(worldY, rotY);
+            qX.setFromAxisAngle(camRight, rotX);
+            this.puzzle.group.quaternion.premultiply(qY).premultiply(qX).normalize();
+        };
+
+        const onPointerEnd = (e: PointerEvent) => {
+            if (this.previewPointerId !== e.pointerId) return;
+            this.isPreviewDragging = false;
+            this.previewPointerId = null;
+            if (dom.hasPointerCapture?.(e.pointerId)) {
+                dom.releasePointerCapture(e.pointerId);
+            }
+        };
+
+        dom.addEventListener('pointerdown', onPointerDown);
+        dom.addEventListener('pointermove', onPointerMove);
+        dom.addEventListener('pointerup', onPointerEnd);
+        dom.addEventListener('pointercancel', onPointerEnd);
+
+        this.previewCleanupListeners = () => {
+            dom.removeEventListener('pointerdown', onPointerDown);
+            dom.removeEventListener('pointermove', onPointerMove);
+            dom.removeEventListener('pointerup', onPointerEnd);
+            dom.removeEventListener('pointercancel', onPointerEnd);
+        };
     }
 
     setRotationSpeed(speedRadPerSec: number): void {
@@ -341,6 +413,9 @@ export class SceneManager {
         );
 
         if (this.previewMode && this.pedestalGroup) {
+            this.isPreviewDragging = false;
+            this.previewVelX = 0;
+            this.previewVelY = 0;
             puzzle.group.position.set(0, 0, 0);
             const box = new THREE.Box3().setFromObject(puzzle.group);
             const sizeVec = box.getSize(new THREE.Vector3());
@@ -356,6 +431,7 @@ export class SceneManager {
 
             this.previewBaseY = centerShiftY;
             puzzle.group.position.y = this.previewBaseY;
+            puzzle.group.rotation.set(0.14, 0, 0);
             this.pedestalGroup.position.y = rawPedestalY + centerShiftY;
             this.camera.lookAt(0, 0, 0);
         } else {
@@ -412,10 +488,15 @@ export class SceneManager {
         this.camera.aspect = width / height;
         this.camera.updateProjectionMatrix();
         this.renderer.setSize(width, height);
-        this.cameraController.handleResize();
+        this.cameraController?.handleResize();
     }
 
     private startLoop(): void {
+        const worldY = new THREE.Vector3(0, 1, 0);
+        const camRight = new THREE.Vector3();
+        const qY = new THREE.Quaternion();
+        const qX = new THREE.Quaternion();
+
         const tick = () => {
             if (this.isDisposed) return;
             this.frameId = requestAnimationFrame(tick);
@@ -426,13 +507,30 @@ export class SceneManager {
             if (this.starMesh.visible) {
                 this.starMesh.rotation.y = elapsed * 0.02;
             }
-            if (this.autoRotate && this.puzzle && !this.cameraController.isUserDragging) {
-                this.puzzle.group.rotation.y += delta * 0.45;
-                this.puzzle.group.rotation.x = Math.sin(elapsed * 0.65) * 0.16;
-                this.puzzle.group.position.y = this.previewBaseY + Math.sin(elapsed * 1.4) * 0.1;
+            if (this.previewMode && this.puzzle) {
+                // Keep pedestal & camera fixed; spin only the puzzle object above the pedestal
+                if (!this.isPreviewDragging) {
+                    const hasInertia =
+                        Math.abs(this.previewVelX) + Math.abs(this.previewVelY) > 0.0005;
+                    if (hasInertia) {
+                        camRight.set(1, 0, 0).applyQuaternion(this.camera.quaternion).normalize();
+                        qY.setFromAxisAngle(worldY, this.previewVelY);
+                        qX.setFromAxisAngle(camRight, this.previewVelX);
+                        this.puzzle.group.quaternion.premultiply(qY).premultiply(qX).normalize();
+                        this.previewVelX *= 0.91;
+                        this.previewVelY *= 0.91;
+                    } else if (this.autoRotate) {
+                        qY.setFromAxisAngle(worldY, delta * 0.45);
+                        this.puzzle.group.quaternion.premultiply(qY).normalize();
+                    }
+                }
+                if (this.autoRotate) {
+                    this.puzzle.group.position.y =
+                        this.previewBaseY + Math.sin(elapsed * 1.4) * 0.09;
+                }
             }
             this.animationQueue.update(delta);
-            this.cameraController.update();
+            this.cameraController?.update();
             this.renderer.render(this.scene, this.camera);
         };
         tick();
@@ -447,8 +545,10 @@ export class SceneManager {
         }
         window.removeEventListener('resize', this.handleResize);
         this.animationQueue.clear();
+        this.previewCleanupListeners?.();
+        this.previewCleanupListeners = null;
         this.raycastController?.dispose();
-        this.cameraController.dispose();
+        this.cameraController?.dispose();
 
         if (this.puzzle) {
             this.scene.remove(this.puzzle.group);
