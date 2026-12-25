@@ -16,7 +16,6 @@ import type {
 import type { BasePuzzle } from '../puzzles/BasePuzzle';
 import type { LayerRotationContext, PuzzleMove } from '../types';
 import { AnimationQueue } from './AnimationQueue';
-import { CameraController } from './CameraController';
 
 export interface AlgorithmPlaybackState {
     currentStep: number;
@@ -64,7 +63,6 @@ export class AlgorithmSceneController {
     private readonly scene: THREE.Scene;
     private readonly camera: THREE.PerspectiveCamera;
     private readonly renderer: THREE.WebGLRenderer;
-    private readonly cameraController: CameraController;
     private readonly clock: THREE.Clock;
     private readonly animationQueue: AnimationQueue<
         QueuedPlaybackMove,
@@ -115,11 +113,6 @@ export class AlgorithmSceneController {
         this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
         this.renderer.outputColorSpace = THREE.SRGBColorSpace;
         this.container.appendChild(this.renderer.domElement);
-
-        this.cameraController = new CameraController(this.camera, this.renderer.domElement, {
-            autoSnap: false,
-            noZoom: true,
-        });
 
         this.ambientLight = new THREE.AmbientLight(0xffffff, 0.85);
         this.scene.add(this.ambientLight);
@@ -274,7 +267,6 @@ export class AlgorithmSceneController {
         this.camera.aspect = width / height;
         this.camera.updateProjectionMatrix();
         this.renderer.setSize(width, height);
-        this.cameraController.handleResize();
     }
 
     private applyLightTheme(resolvedTheme: ResolvedTheme): void {
@@ -416,7 +408,6 @@ export class AlgorithmSceneController {
 
             const delta = this.clock.getDelta();
             this.animationQueue.update(delta);
-            this.cameraController.update();
             this.renderer.render(this.scene, this.camera);
         };
         tick();
@@ -432,7 +423,6 @@ export class AlgorithmSceneController {
         }
         window.removeEventListener('resize', this.handleWindowResize);
         this.animationQueue.clear();
-        this.cameraController.dispose();
         this.clearCurrentPuzzle();
 
         if (this.renderer.domElement.parentNode === this.container) {

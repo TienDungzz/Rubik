@@ -1727,11 +1727,8 @@ dialog.app-dialog[open]:where(:not([data-closing]))::backdrop {
 .alg-player__canvas {
   width: 100%;
   height: 100%;
-  cursor: grab;
-}
-
-.alg-player__canvas:active {
-  cursor: grabbing;
+  cursor: default;
+  touch-action: pan-y;
 }
 
 .alg-player__placeholder {
