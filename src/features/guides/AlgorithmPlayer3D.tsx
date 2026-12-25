@@ -13,7 +13,7 @@ import {
 } from '../../engine/notation';
 import { useTheme } from '../../hooks/useTheme';
 
-const SPEED_PRESETS = [0.75, 1, 1.5] as const;
+const SPEED_PRESETS = [0.5, 1, 1.5] as const;
 
 export interface AlgorithmPlayer3DProps {
     puzzleId: NotationPuzzleKind;

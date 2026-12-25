@@ -91,4 +91,35 @@ describe('AnimationQueue', () => {
         expect(queue.update(1)).toBe(false);
         expect(onCompleteMove).not.toHaveBeenCalled();
     });
+
+    it('reports isBusy=false inside onCompleteMove when finished and supports chaining next step', () => {
+        const busyDuringComplete: boolean[] = [];
+        const completed: string[] = [];
+        const remaining: TestMove[] = [
+            { id: 'step2', angle: Math.PI / 2 },
+            { id: 'step3', angle: -Math.PI / 2 },
+        ];
+
+        const queue = new AnimationQueue<TestMove>({
+            speedRadPerSec: Math.PI,
+            onCompleteMove: (move) => {
+                completed.push(move.id);
+                busyDuringComplete.push(queue.isBusy);
+                const next = remaining.shift();
+                if (next) {
+                    queue.enqueue(next, { recordHistory: false });
+                }
+            },
+        });
+
+        queue.enqueue({ id: 'step1', angle: Math.PI / 2 }, { recordHistory: false });
+        expect(queue.update(0.6)).toBe(true);
+        expect(queue.update(0.6)).toBe(true);
+        expect(queue.update(0.6)).toBe(true);
+
+        expect(completed).toEqual(['step1', 'step2', 'step3']);
+        expect(busyDuringComplete).toEqual([false, false, false]);
+        expect(queue.isBusy).toBe(false);
+        expect(queue.pendingCount).toBe(0);
+    });
 });

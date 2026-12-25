@@ -113,10 +113,10 @@ export class AnimationQueue<TMove extends AnimatableMove, TContext = unknown> {
         }
 
         this.onStepMove?.(move, move.angle, context);
-        this.onCompleteMove?.(move, context);
         this.active = null;
+        this.onCompleteMove?.(move, context);
 
-        if (this.queue.length > 0) {
+        if (!this.active && this.queue.length > 0) {
             this.startNext();
         }
         return true;
