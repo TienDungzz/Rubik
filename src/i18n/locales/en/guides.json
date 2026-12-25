@@ -1,0 +1,15 @@
+{
+  "player": {
+    "regionLabel": "3D Algorithm Player",
+    "canvasAria": "Interactive 3D algorithm demonstration cube",
+    "notation": "Algorithm move notation",
+    "reset": "Reset to start",
+    "prev": "Previous step",
+    "next": "Next step",
+    "play": "Play algorithm",
+    "pause": "Pause playback",
+    "speed": "Playback speed",
+    "load3D": "Launch 3D preview",
+    "jumpToStep": "Jump to step {{step}}"
+  }
+}
