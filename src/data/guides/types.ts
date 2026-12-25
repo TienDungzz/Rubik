@@ -105,15 +105,15 @@ export interface BeginnerStep {
     title: LocalizedText;
     goal: LocalizedText;
     explanation: LocalizedText;
-    tips?: LocalizedText[];
-    cases: AlgorithmCase[];
+    tips?: readonly LocalizedText[];
+    cases: readonly AlgorithmCase[];
 }
 
 export interface AdvancedSection {
     id: string;
     title: LocalizedText;
     subtitle: LocalizedText;
-    cases: AlgorithmCase[];
+    cases: readonly AlgorithmCase[];
 }
 
 export interface PuzzleGuideConfig {
@@ -133,12 +133,12 @@ export interface PuzzleGuideConfig {
     overview: {
         intro: LocalizedText;
         structure: LocalizedText;
-        keyFacts: LocalizedText[];
+        keyFacts: readonly LocalizedText[];
     };
     notationIntro: LocalizedText;
-    notationItems: NotationItem[];
+    notationItems: readonly NotationItem[];
     beginnerTitle: LocalizedText;
     beginnerIntro: LocalizedText;
-    beginnerSteps: BeginnerStep[];
-    advancedSections: AdvancedSection[];
+    beginnerSteps: readonly BeginnerStep[];
+    advancedSections: readonly AdvancedSection[];
 }
