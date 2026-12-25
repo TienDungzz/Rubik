@@ -82,6 +82,7 @@ export class AlgorithmSceneController {
 
     private currentStep = 0;
     private isPlaying = false;
+    private speedMultiplier = 1;
     private playTimerId: number | null = null;
     private frameId: number | null = null;
     private isDisposed = false;
@@ -91,8 +92,8 @@ export class AlgorithmSceneController {
         container: HTMLElement,
         {
             initialTheme = 'dark',
-            baseSpeedRadPerSec = 6.2,
-            stepPauseMs = 170,
+            baseSpeedRadPerSec = 3.6,
+            stepPauseMs = 480,
             onStateChange,
         }: AlgorithmSceneControllerOptions = {}
     ) {
@@ -147,11 +148,14 @@ export class AlgorithmSceneController {
             onCompleteMove: (move, context) => {
                 if (!context || !this.puzzle) return;
                 this.puzzle.endLayerRotation(move, context);
-                this.currentStep = Math.max(
-                    0,
-                    Math.min(this.config?.steps.length ?? 0, this.currentStep + move.stepDelta)
-                );
+                const totalSteps = this.config?.steps.length ?? 0;
+                this.currentStep = Math.max(0, Math.min(totalSteps, this.currentStep + move.stepDelta));
                 this.refreshBackFaceHints();
+
+                if (this.isPlaying && this.currentStep >= totalSteps) {
+                    this.stopAutoPlay();
+                }
+
                 this.emitState();
 
                 if (this.isPlaying && !this.animationQueue.isBusy) {
@@ -247,6 +251,7 @@ export class AlgorithmSceneController {
 
     setSpeedMultiplier(multiplier: number): void {
         const safe = Math.max(0.4, Math.min(2.5, multiplier));
+        this.speedMultiplier = safe;
         this.animationQueue.speedRadPerSec = this.baseSpeedRadPerSec * safe;
     }
 
@@ -298,12 +303,13 @@ export class AlgorithmSceneController {
             return;
         }
         this.clearPlayTimer();
+        const pauseDuration = Math.round(this.stepPauseMs / this.speedMultiplier);
         this.playTimerId = window.setTimeout(() => {
             this.playTimerId = null;
             if (!this.isDisposed && this.isPlaying && !this.animationQueue.isBusy) {
                 this.enqueueForwardStep();
             }
-        }, this.stepPauseMs);
+        }, pauseDuration);
     }
 
     private stopAutoPlay(): void {
