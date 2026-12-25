@@ -5,6 +5,7 @@ import PuzzleIcon from '../../components/common/PuzzleIcon';
 import TopBar from '../../components/layout/TopBar';
 import { KEYBOARD_MOVE_MAP } from '../../config/constants';
 import { resolvePuzzleSelection } from '../../config/puzzleRegistry';
+import { getGuideSlugForSelection } from '../../data/guides';
 import { usePuzzleEngine } from '../../hooks/usePuzzleEngine';
 import { useSettings } from '../../hooks/useSettings';
 import { useTheme } from '../../hooks/useTheme';
@@ -24,7 +25,7 @@ export default function PlayPage() {
     const [searchParams] = useSearchParams();
     const { resolvedTheme } = useTheme();
     const { autoSnap, rotationSpeed } = useSettings();
-    const { t } = useTranslation(['common', 'puzzles']);
+    const { t } = useTranslation(['common', 'puzzles', 'guides']);
 
     const timer = useTimer();
 
@@ -139,6 +140,33 @@ export default function PlayPage() {
                             onReset={handleReset}
                         />
                     ) : null
+                }
+                rightSlot={
+                    <button
+                        type="button"
+                        className="nav-pill-btn"
+                        onClick={() =>
+                            navigate(
+                                `/guides/${getGuideSlugForSelection(puzzleEntry.id, variantId)}`
+                            )
+                        }
+                        title={t('guides:nav.viewGuide')}
+                    >
+                        <svg
+                            width="15"
+                            height="15"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            aria-hidden="true"
+                        >
+                            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+                        </svg>
+                        <span className="nav-pill-btn__hide-sm">{t('guides:nav.guides')}</span>
+                    </button>
                 }
             />
 
