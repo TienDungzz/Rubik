@@ -134,10 +134,19 @@ export class MirrorCubePuzzle extends BasePuzzle {
         this.interiorMaterial?.color.setHex(theme.innerPlasticColor);
     }
 
-    selectLayerPieces(axis: AxisName, layerValue: number): THREE.Object3D[] {
+    selectLayerPieces(
+        axis: AxisName,
+        layerValue: number,
+        _axisVec?: [number, number, number],
+        layerValues?: readonly number[]
+    ): THREE.Object3D[] {
         return this.group.children.filter((piece) => {
             const logicalGrid = piece.userData.logicalGrid as THREE.Vector3 | undefined;
-            return logicalGrid ? Math.abs(logicalGrid[axis] - layerValue) < 0.1 : false;
+            if (!logicalGrid) return false;
+            if (layerValues && layerValues.length > 0) {
+                return layerValues.some((lv) => Math.abs(logicalGrid[axis] - lv) < 0.1);
+            }
+            return Math.abs(logicalGrid[axis] - layerValue) < 0.1;
         });
     }
 

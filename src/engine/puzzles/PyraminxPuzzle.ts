@@ -10,18 +10,23 @@ import {
     slicePolyhedronByHalfSpace,
 } from '../utils/polyhedronSlicer';
 
-const RADIUS = 2.2;
+export const PYRAMINX_RADIUS = 2.2;
+const RADIUS = PYRAMINX_RADIUS;
 const GAP = 0.035;
-const CUT_MID = RADIUS / 9;
-const CUT_TIP = (5 * RADIUS) / 9;
-const TURN_ANGLE = (2 * Math.PI) / 3;
+export const PYRAMINX_CUT_MID = RADIUS / 9;
+export const PYRAMINX_CUT_TIP = (5 * RADIUS) / 9;
+export const PYRAMINX_TURN_ANGLE = (2 * Math.PI) / 3;
+const CUT_MID = PYRAMINX_CUT_MID;
+const CUT_TIP = PYRAMINX_CUT_TIP;
+const TURN_ANGLE = PYRAMINX_TURN_ANGLE;
 
-const VERTEX_AXES: readonly THREE.Vector3[] = [
+export const PYRAMINX_VERTEX_AXES: readonly THREE.Vector3[] = [
     new THREE.Vector3(0, 1, 0), // 0: Top (U)
     new THREE.Vector3(-Math.sqrt(6) / 3, -1 / 3, Math.sqrt(2) / 3).normalize(), // 1: Left-Front (L)
     new THREE.Vector3(Math.sqrt(6) / 3, -1 / 3, Math.sqrt(2) / 3).normalize(), // 2: Right-Front (R)
     new THREE.Vector3(0, -1 / 3, (-2 * Math.sqrt(2)) / 3).normalize(), // 3: Back (B)
 ];
+const VERTEX_AXES = PYRAMINX_VERTEX_AXES;
 
 const FACE_NORMALS: readonly THREE.Vector3[] = VERTEX_AXES.map((v) => v.clone().negate());
 
