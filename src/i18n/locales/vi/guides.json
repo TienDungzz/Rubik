@@ -1,4 +1,54 @@
 {
+  "nav": {
+    "guides": "Hướng dẫn",
+    "academy": "Học viện",
+    "viewGuide": "Xem hướng dẫn khối này",
+    "practice3D": "Thực hành 3D",
+    "backToAcademy": "Học viện"
+  },
+  "hub": {
+    "eyebrow": "Học Viện Giải Rubik 3D",
+    "title": "Hướng Dẫn Giải Từng Loại Rubik",
+    "subtitle": "Lộ trình riêng biệt cho từng dòng khối — từ giới thiệu, ký hiệu chuẩn WCA, hướng dẫn cơ bản đến bộ công thức nâng cao với mô phỏng 3D tương tác.",
+    "filters": {
+      "all": "Tất cả (7)",
+      "cubes": "Dòng Lập Phương",
+      "special": "Biến Hình & Đa Diện"
+    },
+    "openGuide": "Mở hướng dẫn",
+    "stats": {
+      "pieces": "Mảnh",
+      "angle": "Góc xoay",
+      "methods": "Lộ trình"
+    }
+  },
+  "difficulty": {
+    "beginner": "Người mới",
+    "intermediate": "Trung cấp",
+    "advanced": "Nâng cao",
+    "expert": "Chuyên gia"
+  },
+  "detail": {
+    "tabs": {
+      "overview": "Giới thiệu & Ký hiệu",
+      "beginner": "Cơ bản (Người mới)",
+      "advanced": "Công thức nâng cao"
+    },
+    "overviewHeading": "Tổng quan & Cấu tạo",
+    "structureHeading": "Cấu trúc cơ học",
+    "keyFactsHeading": "Điểm quan trọng cần nhớ",
+    "notationHeading": "Ký hiệu xoay tương tác",
+    "notationHint": "Nhấn bất kỳ ký hiệu nào bên dưới để xem khối 3D xoay mẫu trực tiếp.",
+    "stepLabel": "Bước {{num}}",
+    "goalLabel": "Mục tiêu",
+    "tipsLabel": "Mẹo thực hành",
+    "searchPlaceholder": "Tìm theo mã hoặc tên công thức (vd: OLL 57, Sune, Parity...)",
+    "filterAll": "Tất cả",
+    "noResults": "Không tìm thấy công thức phù hợp với bộ lọc hiện tại.",
+    "view3D": "Xem mô phỏng 3D",
+    "recognitionLabel": "Nhận diện",
+    "closeModal": "Đóng mô phỏng 3D"
+  },
   "player": {
     "regionLabel": "Trình mô phỏng công thức 3D",
     "canvasAria": "Mô hình 3D minh họa từng bước công thức",
