@@ -2188,8 +2188,22 @@ dialog.app-dialog[open]:where(:not([data-closing]))::backdrop {
 /* Dedicated Puzzle Guide Detail Page */
 .guide-switcher {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 7px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.guide-switcher::-webkit-scrollbar {
+  display: none;
+}
+
+.guide-switcher__chip {
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .guide-detail__header {
@@ -2767,17 +2781,96 @@ dialog.app-dialog[open]:where(:not([data-closing]))::backdrop {
 @media (max-width: 640px) {
   .guide-hub,
   .guide-detail {
-    padding: 8px 14px 56px;
+    padding: 4px 12px 48px;
+    gap: 12px;
+  }
+
+  .guide-hub__hero {
+    gap: 8px;
+    padding: 4px 0;
+  }
+
+  .guide-hub__subtitle {
+    font-size: 0.86rem;
+  }
+
+  .guide-filter-row,
+  .alg-group-chips {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    width: 100%;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .guide-filter-row::-webkit-scrollbar,
+  .alg-group-chips::-webkit-scrollbar {
+    display: none;
+  }
+
+  .guide-filter-row .picker-chip,
+  .alg-group-chips .picker-chip {
+    flex-shrink: 0;
+    white-space: nowrap;
+    padding: 6px 12px;
+    font-size: 0.78rem;
+  }
+
+  .guide-switcher__chip {
+    padding: 6px 11px;
+    font-size: 0.78rem;
   }
 
   .guide-detail__header {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 18px;
+    flex-direction: row;
+    align-items: center;
+    padding: 12px 14px;
+    gap: 12px;
+    border-radius: var(--radius-lg);
+  }
+
+  .guide-detail__title {
+    font-size: 1.15rem;
+  }
+
+  .guide-detail__tagline {
+    font-size: 0.8rem;
+    line-height: 1.38;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .guide-detail__header-visual {
+    padding: 6px;
+    border-radius: var(--radius-md);
+  }
+
+  .guide-detail__header-visual svg {
+    width: 56px;
+    height: 56px;
+    display: block;
   }
 
   .guide-tabs {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    padding: 4px;
+  }
+
+  .guide-tabs__btn {
+    padding: 8px 6px;
+    font-size: 0.75rem;
+    line-height: 1.25;
+  }
+
+  .beginner-step-card,
+  .guide-info-card,
+  .notation-playground {
+    padding: 16px;
   }
 
   .nav-pill-btn__hide-sm {
